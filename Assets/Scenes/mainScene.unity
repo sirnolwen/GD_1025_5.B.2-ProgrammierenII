@@ -119,6 +119,37 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &43627273 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7815212796630019162, guid: 8dfe425da78ef2b439eac4f8819b9da8, type: 3}
+  m_PrefabInstance: {fileID: 4292794258036171195}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &43627278
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 43627273}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e72e7359f0cf6a4eb8d9cf438fd499f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::scr_inputhandler
+--- !u!114 &43627279
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 43627273}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e02542295bb7a34448cfb2eb3ab18a69, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::player_controller
+  run_speed: 1
+  jump_height: 1
 --- !u!1 &72049726
 GameObject:
   m_ObjectHideFlags: 0
@@ -1279,6 +1310,12 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7815212796630019162, guid: 8dfe425da78ef2b439eac4f8819b9da8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 43627278}
+    - targetCorrespondingSourceObject: {fileID: 7815212796630019162, guid: 8dfe425da78ef2b439eac4f8819b9da8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 43627279}
     - targetCorrespondingSourceObject: {fileID: 8111416393214896125, guid: 8dfe425da78ef2b439eac4f8819b9da8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
