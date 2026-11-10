@@ -9,13 +9,19 @@ public class scr_inputhandler : MonoBehaviour
     InputAction interact_action;
     InputAction jump_action;
 
+    public Rigidbody rb;
+
     private bool posleft = false;
     private bool posright = false;
 
     private bool tst1 = false;
     private bool tst2 = false;
 
-    private Vector2 character;
+    private float posX = 0;
+    private float posY = 0.901f;
+
+    private float posZ = -2.36f;
+    
 
     private void Awake()
     {
@@ -25,15 +31,17 @@ public class scr_inputhandler : MonoBehaviour
         interact_action = InputSystem.actions.FindAction("interact");
         jump_action = InputSystem.actions.FindAction("jump");
 
+        rb = GetComponent<Rigidbody>();
+
     }
 
     private void Update()
     {
         dodge_left();
-        dodge_right();
-        interact();
+        //dodge_right();
+        //interact();
         jump();
-
+        Debug.Log(transform.position);
     }
 
 
@@ -44,15 +52,17 @@ public class scr_inputhandler : MonoBehaviour
 
             if (posright == true)
             {
-                Debug.Log("pos 0");
-                transform.position = new Vector3(0f, 0.901f, -2.36f);
+                posX = 0f;
+                Debug.Log(posX);
+                transform.position = new Vector3(posX, posY, posZ);
                 posright = false;
                 
             }
             else 
             {
-                Debug.Log("pos -2.5");
-                transform.position = new Vector3(-2.5f, 0.901f, -2.36f);
+                posX = -2.5f;
+                Debug.Log(posX);
+                transform.position = new Vector3(posX, posY, posZ);
                 posleft = true;
                 
 
@@ -67,15 +77,17 @@ public class scr_inputhandler : MonoBehaviour
         {
             if (posleft == true)
             {
-                Debug.Log("pos 0");
-                transform.position = new Vector3(0f, 0.901f, -2.36f);
+                posX = 0;
+                Debug.Log(posX);
+                transform.position = new Vector3(posX, posY, posZ);
                 posleft = false;
                
             }
             else
             {
-                Debug.Log("pos 2.5");
-                transform.position = new Vector3(2.5f, 0.901f, -2.36f);
+                posX = 2.5f;
+                Debug.Log(posX);
+                transform.position = new Vector3(posX, posY, posZ);
                 posright = true;
                
             }
@@ -98,7 +110,11 @@ public class scr_inputhandler : MonoBehaviour
     {
         if (jump_action.IsPressed())
         {
-            Debug.Log(jump_action);
+            posY = 5f;
+           
+
+            rb.AddForce(Vector3.up, ForceMode.Impulse);
+            //transform.position = new Vector3(posX, posY, posZ);
 
         }
     }
