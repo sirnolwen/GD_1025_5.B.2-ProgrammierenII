@@ -1,28 +1,29 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class scr_inputhandler : MonoBehaviour
 {
+    #region Deklaration
+    //Lade InputActions in das Script
     InputAction dodge_r_action;
     InputAction dodge_l_action;
     InputAction interact_action;
     InputAction jump_action;
 
+    //Lädt den Rigidbody des Characters in das Script
     public Rigidbody rb;
 
+    //Deklaration 2 um festlegen zu können, wo sich der Spieler auf dem Feld befindet.
     private bool posleft = false;
     private bool posright = false;
 
-    private bool tst1 = false;
-    private bool tst2 = false;
-
+    // Deklaration der Spieler position. Eingebene Werte ist das Feld in der Mitte.
     private float posX = 0;
     private float posY = 0.901f;
-
     private float posZ = -2.36f;
-    
+    #endregion
 
+    
     private void Awake()
     {
         //Debug.Log(InputSystem.actions.FindAction("dodge"));
@@ -32,90 +33,63 @@ public class scr_inputhandler : MonoBehaviour
         jump_action = InputSystem.actions.FindAction("jump");
 
         rb = GetComponent<Rigidbody>();
-
     }
 
-    private void Update()
-    {
-        dodge_left();
-        //dodge_right();
-        //interact();
-        jump();
-        Debug.Log(transform.position);
-    }
-
-
+    #region Spieler Interaktion Methoden
     private void dodge_left()
     {
-        if (dodge_l_action.IsPressed())
+        if (dodge_l_action.WasPressedThisFrame())
         {
-
             if (posright == true)
             {
                 posX = 0f;
-                Debug.Log(posX);
                 transform.position = new Vector3(posX, posY, posZ);
                 posright = false;
-                
             }
-            else 
+            else
             {
                 posX = -2.5f;
-                Debug.Log(posX);
                 transform.position = new Vector3(posX, posY, posZ);
                 posleft = true;
-                
-
             }
+            return;
         }
-
     }
 
     private void dodge_right()
     {
-        if (dodge_r_action.IsPressed())
+        if (dodge_r_action.WasPressedThisFrame())
         {
             if (posleft == true)
             {
                 posX = 0;
-                Debug.Log(posX);
                 transform.position = new Vector3(posX, posY, posZ);
                 posleft = false;
-               
             }
             else
             {
                 posX = 2.5f;
-                Debug.Log(posX);
                 transform.position = new Vector3(posX, posY, posZ);
                 posright = true;
-               
             }
-     
+            return;
         }
-
     }
 
     private void interact()
     {
-        if (interact_action.IsPressed()) 
+        if (interact_action.WasPressedThisFrame()) 
         {
             Debug.Log(interact_action);
-        
-        
         }
     }
 
     private void jump()
     {
-        if (jump_action.IsPressed())
+        if (jump_action.WasPressedThisFrame())
         {
-            posY = 5f;
-           
-
             rb.AddForce(Vector3.up, ForceMode.Impulse);
-            //transform.position = new Vector3(posX, posY, posZ);
-
         }
     }
+    #endregion
 }

@@ -671,6 +671,7 @@ GameObject:
   - component: {fileID: 6503682184193650903}
   - component: {fileID: 7886179774605287109}
   - component: {fileID: 2796515162565283475}
+  - component: {fileID: 755127724779182883}
   - component: {fileID: 4474275582230539991}
   m_Layer: 0
   m_Name: ph_3dobj_playercharacter (2)
@@ -790,6 +791,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::scr_inputhandler
   rb: {fileID: 4474275582230539991}
+--- !u!114 &755127724779182883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4517629576361890572}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e02542295bb7a34448cfb2eb3ab18a69, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::player_controller
+  run_speed: 1
+  jump_height: 1
 --- !u!54 &4474275582230539991
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -798,7 +813,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4517629576361890572}
   serializedVersion: 5
-  m_Mass: 10
+  m_Mass: 0.3
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -815,7 +830,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 112
   m_CollisionDetection: 0
 --- !u!1 &5538140051632905576
 GameObject:

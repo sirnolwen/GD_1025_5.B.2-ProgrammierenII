@@ -6,7 +6,7 @@ public class player_controller : MonoBehaviour
 
     [SerializeField] private float jump_height = 1.0f;
 
-    private scr_inputhandler inputh;
+    
 
     
 
