@@ -36,7 +36,7 @@ public class scr_inputhandler : MonoBehaviour
     }
 
     #region Spieler Interaktion Methoden
-    private void dodge_left()
+    public void dodge_left()
     {
         if (dodge_l_action.WasPressedThisFrame())
         {
@@ -56,7 +56,7 @@ public class scr_inputhandler : MonoBehaviour
         }
     }
 
-    private void dodge_right()
+    public void dodge_right()
     {
         if (dodge_r_action.WasPressedThisFrame())
         {
@@ -76,7 +76,7 @@ public class scr_inputhandler : MonoBehaviour
         }
     }
 
-    private void interact()
+    public void interact()
     {
         if (interact_action.WasPressedThisFrame()) 
         {
@@ -84,12 +84,16 @@ public class scr_inputhandler : MonoBehaviour
         }
     }
 
-    private void jump()
+    public void jump()
     {
         if (jump_action.WasPressedThisFrame())
         {
             rb.AddForce(Vector3.up, ForceMode.Impulse);
+            
         }
+
+        posY = rb.position.y;
+        Debug.Log(posY);
     }
     #endregion
 }
