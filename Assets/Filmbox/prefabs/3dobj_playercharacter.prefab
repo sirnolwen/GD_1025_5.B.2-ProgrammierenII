@@ -803,6 +803,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e02542295bb7a34448cfb2eb3ab18a69, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::player_controller
+  player_inp: {fileID: 0}
   run_speed: 1
   jump_height: 1
 --- !u!54 &4474275582230539991

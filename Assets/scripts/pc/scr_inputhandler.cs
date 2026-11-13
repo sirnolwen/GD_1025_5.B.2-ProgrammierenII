@@ -80,7 +80,7 @@ public class scr_inputhandler : MonoBehaviour
     {
         if (interact_action.WasPressedThisFrame()) 
         {
-            Debug.Log(interact_action);
+            //Debug.Log(interact_action);
         }
     }
 
@@ -93,7 +93,7 @@ public class scr_inputhandler : MonoBehaviour
         }
 
         posY = rb.position.y;
-        Debug.Log(posY);
+        //Debug.Log(posY);
     }
     #endregion
 }
