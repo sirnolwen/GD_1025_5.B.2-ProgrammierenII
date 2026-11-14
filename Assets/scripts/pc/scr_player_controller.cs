@@ -6,9 +6,9 @@ public class player_controller : MonoBehaviour
 {
     [SerializeField] private scr_inputhandler player_inp;
 
-    [SerializeField] private float run_speed = 1.0f;
+    [SerializeField] public float run_speed = 1.0f;
 
-    [SerializeField] private float jump_height = 1.0f;
+    [SerializeField] public float jump_height = 1.0f;
 
 
     private void Awake()

@@ -1,14 +1,18 @@
+using System;
 using UnityEngine;
 
-public class coin_trigger : MonoBehaviour
+public class scr_coin_trigger : MonoBehaviour
 {
-    public int money_score = 0;
+    public int money_score { get; private set; } = 0;
 
+    //Statt Delegate kürze ich mit Action ab
+    public event Action<int> on_coin_collect;
 
     private void OnTriggerEnter(Collider other)
     {
         money_score++;
         Destroy(gameObject);
-        Debug.Log(money_score);
+        on_coin_collect?.Invoke(money_score);
+        
     }
 }
