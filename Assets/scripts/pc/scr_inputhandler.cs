@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
 
 public class scr_inputhandler : MonoBehaviour
 {
@@ -9,6 +10,9 @@ public class scr_inputhandler : MonoBehaviour
     InputAction dodge_l_action;
     InputAction interact_action;
     InputAction jump_action;
+    InputAction pause_menu;
+
+    [SerializeField] private GameObject pause_menu_canvas;
 
     //Lädt den Rigidbody des Characters in das Script
     public Rigidbody rb;
@@ -16,6 +20,8 @@ public class scr_inputhandler : MonoBehaviour
     //Deklaration 2 um festlegen zu können, wo sich der Spieler auf dem Feld befindet.
     private bool posleft = false;
     private bool posright = false;
+
+    private int gamepaused = 0;
 
     // Deklaration der Spieler position. Eingebene Werte ist das Feld in der Mitte.
     private float posX = 0;
@@ -31,6 +37,9 @@ public class scr_inputhandler : MonoBehaviour
         dodge_l_action = InputSystem.actions.FindAction("dodge_left");
         interact_action = InputSystem.actions.FindAction("interact");
         jump_action = InputSystem.actions.FindAction("jump");
+        pause_menu = InputSystem.actions.FindAction("pause_menu");
+
+        
 
         rb = GetComponent<Rigidbody>();
     }
@@ -89,11 +98,36 @@ public class scr_inputhandler : MonoBehaviour
         if (jump_action.WasPressedThisFrame())
         {
             rb.AddForce(Vector3.up, ForceMode.Impulse);
-            
         }
 
         posY = rb.position.y;
         //Debug.Log(posY);
+    }
+
+    public void open_pause_menu()
+    {
+        if (pause_menu.WasPressedThisFrame())
+        {
+            gamepaused++;
+        }
+
+        if (pause_menu.WasPressedThisFrame() && gamepaused == 1)
+        {
+            Time.timeScale = 0;
+            //Debug.Log(gamepaused);
+            pause_menu_canvas.SetActive(true);
+        }
+    }
+
+    public void close_pause_menu()
+    {
+        if (gamepaused == 2)
+        {
+            Time.timeScale = 1;
+            //Debug.Log(gamepaused);
+            pause_menu_canvas.SetActive(false);
+            gamepaused = 0;
+        }
     }
     #endregion
 }

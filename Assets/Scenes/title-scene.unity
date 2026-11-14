@@ -1293,7 +1293,7 @@ GameObject:
   - component: {fileID: 2010514109}
   - component: {fileID: 2010514108}
   m_Layer: 0
-  m_Name: title_manager
+  m_Name: scene-manager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

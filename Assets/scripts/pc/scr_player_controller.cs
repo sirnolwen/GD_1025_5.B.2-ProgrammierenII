@@ -11,20 +11,18 @@ public class player_controller : MonoBehaviour
     [SerializeField] private float jump_height = 1.0f;
 
 
-    void Awake()
+    private void Awake()
     {
         player_inp = GetComponent<scr_inputhandler>();
-        
     }
 
-    void Update()
+    private void Update()
     {
         player_inp.dodge_left();
         player_inp.dodge_right();
         player_inp.interact();
         player_inp.jump();
+        player_inp.open_pause_menu();
+        player_inp.close_pause_menu();
     }
-    
-    
-
 }
