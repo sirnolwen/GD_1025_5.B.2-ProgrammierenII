@@ -22,4 +22,5 @@ public class scr_scene_manager : MonoBehaviour
         SceneManager.LoadScene(0);
         Debug.Log("Back To Title Screen");
     }
+    
 }
