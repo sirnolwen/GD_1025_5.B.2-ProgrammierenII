@@ -553,6 +553,7 @@ GameObject:
   - component: {fileID: 5876959112621819074}
   - component: {fileID: 4711039571876878003}
   - component: {fileID: 7248963922991616397}
+  - component: {fileID: 2761389926000973155}
   m_Layer: 5
   m_Name: game_ui
   m_TagString: Untagged
@@ -647,6 +648,19 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &2761389926000973155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2318567813922966914}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19258aeff1fe8b04f909b2f72feaa7a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::scr_game_ui
+  cost_text_asset: {fileID: 2757337417081043119}
 --- !u!1 &2635667319486440081
 GameObject:
   m_ObjectHideFlags: 0

@@ -17,8 +17,8 @@ public class scr_game_settings_inp_canvas : MonoBehaviour
     {
         int difficult = diff_dropdown.value;
         int canvas_res = resolution_dropdown.value;
-        //difficulty_mode.Invoke(difficult);
-        //resolution_mode.Invoke(canvas_res);
+        difficulty_mode?.Invoke(difficult);
+        resolution_mode?.Invoke(canvas_res);
         save_text_asset.text = "saved!";
         save_text_asset.color = Color.green;
     }
