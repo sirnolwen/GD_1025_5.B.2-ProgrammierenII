@@ -182,3 +182,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5a636f5364d7cd409a189b9aeeb1a87, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::coin_trigger
+  coin_money_value: 1

@@ -13,20 +13,20 @@ public class scr_bomb_trigger : MonoBehaviour
 
     //Deklaration eines Events, dass die übergabe des cost_values der Bombe ermöglicht. 
     //
-    public event Action<int> on_bomb_collect;
+    public static event Action on_bomb_collect;
     #endregion
     #region methods
     private void Awake()
     {
         cost_value_text_asset = GameObject.Find("cost_value_text_asset").GetComponent<TMP_Text>();
-        cost_value_text_asset.text = "Cost: " + bomb_cost_value.ToString() + "C";
+        cost_value_text_asset.text = "Cost: " + bomb_cost_value.ToString() + "C$";
     }
     //Wenn der Spieler in den Collider der Bombe läuft, wird sie zerstört und der cost_value
     //wird über ein Event weitergegeben.
-    public void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter(Collider other)
     {
         Destroy(gameObject);
-        on_bomb_collect?.Invoke(bomb_cost_value);
+        on_bomb_collect?.Invoke();
     }
 }
     #endregion
