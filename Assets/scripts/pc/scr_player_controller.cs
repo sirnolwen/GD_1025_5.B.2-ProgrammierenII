@@ -10,7 +10,6 @@ public class player_controller : MonoBehaviour
 
     [SerializeField] public float jump_height = 1.0f;
 
-
     private void Awake()
     {
         player_inp = GetComponent<scr_inputhandler>();
