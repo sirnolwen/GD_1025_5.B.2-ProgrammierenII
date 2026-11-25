@@ -27,6 +27,8 @@ public class scr_inputhandler : MonoBehaviour
     private float posX = 0;
     private float posY = 0.901f;
     private float posZ = -2.36f;
+
+    public bool is_interact = false;
     #endregion
 
     
@@ -89,7 +91,13 @@ public class scr_inputhandler : MonoBehaviour
     {
         if (interact_action.WasPressedThisFrame()) 
         {
-            //Debug.Log(interact_action);
+            is_interact = true;
+            Debug.Log(is_interact);
+        }
+        if (interact_action.WasReleasedThisFrame())
+        {
+            is_interact = false;
+            Debug.Log(is_interact);
         }
     }
 

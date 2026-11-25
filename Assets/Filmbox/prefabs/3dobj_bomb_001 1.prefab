@@ -191,8 +191,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2, y: 1, z: 2}
-  m_Center: {x: 0.38, y: 0.5, z: -0.27}
+  m_Size: {x: 2, y: 1, z: 8}
+  m_Center: {x: 0.38, y: 0.5, z: -0.26999986}
 --- !u!114 &7679018874048989070
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -207,6 +207,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::scr_bomb_trigger
   bomb_cost_value: 5
   cost_value_text_asset: {fileID: 5026466341110578899}
+  inventory_bomb_amount: 0
 --- !u!1 &6374528592449255415
 GameObject:
   m_ObjectHideFlags: 0
