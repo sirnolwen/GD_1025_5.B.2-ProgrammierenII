@@ -17,6 +17,7 @@ public class scr_bomb_trigger : MonoBehaviour
 
     public int inventory_bomb_amount = 0;
 
+
     #endregion
     #region methods
     private void Awake()
@@ -30,13 +31,18 @@ public class scr_bomb_trigger : MonoBehaviour
     {
         if (game_ui.money_score >= bomb_cost_value && inputhandler.is_interact == true)
         {
+            inputhandler.is_interact = false;
             Destroy(gameObject);
             on_bomb_collect?.Invoke();
+            Debug.Log("Bombe aufgesammelt");
+            return;
         }
 
         if (game_ui.money_score < bomb_cost_value && inputhandler.is_interact == true)
         {
+            inputhandler.is_interact = false;
             on_bomb_collect_failed?.Invoke();
+            Debug.Log("failed");
         }
     }
 }
