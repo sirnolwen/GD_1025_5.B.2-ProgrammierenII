@@ -14,6 +14,7 @@ public class scr_inputhandler : MonoBehaviour
 
     [SerializeField] private GameObject pause_menu_canvas;
 
+
     //Lädt den Rigidbody des Characters in das Script
     public Rigidbody rb;
 
@@ -29,6 +30,8 @@ public class scr_inputhandler : MonoBehaviour
     private float posZ = -2.36f;
 
     public bool is_interact = false;
+
+    CharacterController charactercontroller2;
     #endregion
 
     
@@ -109,9 +112,7 @@ public class scr_inputhandler : MonoBehaviour
         }
 
         posY = rb.position.y;
-        //Debug.Log(posY);
     }
-
     public void open_pause_menu()
     {
         if (pause_menu.WasPressedThisFrame())

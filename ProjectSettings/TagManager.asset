@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Wall
   - destroy
+  - reset_pos
   layers:
   - Default
   - TransparentFX

@@ -11,7 +11,7 @@ public class scr_ground_generator : MonoBehaviour
         //angegebene Position eine Instance des Ground Assets erzeugt. 
         if (other.gameObject.CompareTag("Player"))
         {
-            Instantiate(ground_asset, new Vector3(0, 1.82f, 18.23328f), Quaternion.identity);
+            Instantiate(ground_asset, new Vector3(0, 1.822f, 187.72f), Quaternion.identity);
         }
     }
 }
