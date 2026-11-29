@@ -34,7 +34,6 @@ public class scr_bomb_trigger : MonoBehaviour
             inputhandler.is_interact = false;
             Destroy(gameObject);
             on_bomb_collect?.Invoke();
-            Debug.Log("Bombe aufgesammelt");
             return;
         }
 
@@ -42,7 +41,6 @@ public class scr_bomb_trigger : MonoBehaviour
         {
             inputhandler.is_interact = false;
             on_bomb_collect_failed?.Invoke();
-            Debug.Log("failed");
         }
     }
 }

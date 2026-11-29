@@ -205,7 +205,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e9871c9a696f8246aec3cc46f3ecb91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::scr_bomb_trigger
-  bomb_cost_value: 5
+  bomb_cost_value: 25
   cost_value_text_asset: {fileID: 5026466341110578899}
   inventory_bomb_amount: 0
 --- !u!1 &6374528592449255415
