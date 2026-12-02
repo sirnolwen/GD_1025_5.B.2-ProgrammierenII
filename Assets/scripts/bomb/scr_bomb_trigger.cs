@@ -5,7 +5,7 @@ using UnityEngine;
 public class scr_bomb_trigger : MonoBehaviour
 {
     #region Deklaration und SerializeField
-    [SerializeField] public int bomb_cost_value = 5;
+    [SerializeField] public int bomb_cost_value;
 
     [SerializeField] private TMP_Text cost_value_text_asset;
     private scr_game_ui game_ui;
@@ -42,6 +42,11 @@ public class scr_bomb_trigger : MonoBehaviour
             inputhandler.is_interact = false;
             on_bomb_collect_failed?.Invoke();
         }
+    }
+
+    public void update_text_asset()
+    {
+        cost_value_text_asset.text = "Cost: " + bomb_cost_value.ToString() + "C$";
     }
 }
     #endregion

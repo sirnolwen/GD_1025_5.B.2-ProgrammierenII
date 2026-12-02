@@ -5,7 +5,6 @@ using UnityEngine.UIElements;
 public class scr_inputhandler : MonoBehaviour
 {
     #region Deklaration
-    //Lade InputActions in das Script
     InputAction dodge_r_action;
     InputAction dodge_l_action;
     InputAction interact_action;
@@ -15,25 +14,21 @@ public class scr_inputhandler : MonoBehaviour
     [SerializeField] private GameObject pause_menu_canvas;
 
 
-    //Lädt den Rigidbody des Characters in das Script
     public Rigidbody rb;
 
-    //Deklaration 2 um festlegen zu können, wo sich der Spieler auf dem Feld befindet.
     private bool posleft = false;
     private bool posright = false;
 
     private int gamepaused = 0;
 
-    // Deklaration der Spieler position. Eingebene Werte ist das Feld in der Mitte.
     private float posX = 0;
     private float posY = 0.901f;
     private float posZ = -2.36f;
 
     public bool is_interact = false;
 
-    CharacterController charactercontroller2;
+    CharacterController cc;
     #endregion
-
     
     private void Awake()
     {
