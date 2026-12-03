@@ -7,6 +7,7 @@ TagManager:
   - Wall
   - destroy
   - reset_pos
+  - blockade
   layers:
   - Default
   - TransparentFX

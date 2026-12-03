@@ -54,4 +54,6 @@ public class scr_game_manager : MonoBehaviour
             Debug.Log("21:9 wurde ausgewählt");
         }
     }
+
+
 }
