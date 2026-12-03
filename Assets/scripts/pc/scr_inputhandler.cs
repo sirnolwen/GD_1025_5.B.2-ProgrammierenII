@@ -13,7 +13,7 @@ public class scr_inputhandler : MonoBehaviour
 
     [SerializeField] private GameObject pause_menu_canvas;
 
-
+    [SerializeField] private GameObject player_cam;
     public Rigidbody rb;
 
     private bool posleft = false;
@@ -21,9 +21,12 @@ public class scr_inputhandler : MonoBehaviour
 
     private int gamepaused = 0;
 
-    private float posX = 0;
-    private float posY = 0.901f;
-    private float posZ = -2.36f;
+    private float posX_player = 0;
+    private float posY_player = 0;
+    private float posZ_player = 0;
+
+    private float posY_cam = 0;
+    private float posZ_cam = 0;
 
     public bool is_interact = false;
 
@@ -32,14 +35,17 @@ public class scr_inputhandler : MonoBehaviour
     
     private void Awake()
     {
-        //Debug.Log(InputSystem.actions.FindAction("dodge"));
         dodge_r_action = InputSystem.actions.FindAction("dodge_right");
         dodge_l_action = InputSystem.actions.FindAction("dodge_left");
         interact_action = InputSystem.actions.FindAction("interact");
         jump_action = InputSystem.actions.FindAction("jump");
         pause_menu = InputSystem.actions.FindAction("pause_menu");
 
-        
+        posY_cam = player_cam.transform.position.y;
+        posZ_cam = player_cam.transform.position.z;
+
+        posY_player = transform.position.y;
+        posZ_player = transform.position.z;
 
         rb = GetComponent<Rigidbody>();
     }
@@ -51,14 +57,16 @@ public class scr_inputhandler : MonoBehaviour
         {
             if (posright == true)
             {
-                posX = 0f;
-                transform.position = new Vector3(posX, posY, posZ);
+                posX_player = 0f;
+                transform.position = new Vector3(posX_player, posY_player, posZ_player);
+                player_cam.transform.position = new Vector3(posX_player, posY_cam, posZ_cam);
                 posright = false;
             }
             else
             {
-                posX = -2.5f;
-                transform.position = new Vector3(posX, posY, posZ);
+                posX_player = -2.5f;
+                transform.position = new Vector3(posX_player, posY_player, posZ_player);
+                player_cam.transform.position = new Vector3(posX_player, posY_cam, posZ_cam);
                 posleft = true;
             }
             return;
@@ -71,14 +79,16 @@ public class scr_inputhandler : MonoBehaviour
         {
             if (posleft == true)
             {
-                posX = 0;
-                transform.position = new Vector3(posX, posY, posZ);
+                posX_player = 0;
+                transform.position = new Vector3(posX_player, posY_player, posZ_player);
+                player_cam.transform.position = new Vector3(posX_player, posY_cam, posZ_cam);
                 posleft = false;
             }
             else
             {
-                posX = 2.5f;
-                transform.position = new Vector3(posX, posY, posZ);
+                posX_player = 2.5f;
+                transform.position = new Vector3(posX_player, posY_player, posZ_player);
+                player_cam.transform.position = new Vector3(posX_player, posY_cam, posZ_cam);
                 posright = true;
             }
             return;
@@ -106,7 +116,7 @@ public class scr_inputhandler : MonoBehaviour
             rb.AddForce(Vector3.up, ForceMode.Impulse);
         }
 
-        posY = rb.position.y;
+        posY_player = rb.position.y;
     }
     public void open_pause_menu()
     {

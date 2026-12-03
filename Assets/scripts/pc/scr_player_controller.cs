@@ -10,9 +10,12 @@ public class player_controller : MonoBehaviour
 
     [SerializeField] public float jump_height = 1.0f;
 
+    private scr_win_loss_condition win_loss_cond;
+
     private void Awake()
     {
         player_inp = GetComponent<scr_inputhandler>();
+        win_loss_cond = FindAnyObjectByType<scr_win_loss_condition>();
     }
 
     private void Update()
@@ -23,5 +26,14 @@ public class player_controller : MonoBehaviour
         player_inp.jump();
         player_inp.open_pause_menu();
         player_inp.close_pause_menu();
+    }
+    private void OnTriggerEnter(Collider other)
+    {
+        Debug.Log("tst");
+        if (other.gameObject.CompareTag("blockade"))
+        {
+            win_loss_cond.gameover();
+            Debug.Log("kollision");
+        }
     }
 }
