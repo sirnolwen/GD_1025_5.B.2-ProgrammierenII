@@ -28,6 +28,7 @@ public class scr_game_ui : MonoBehaviour
         scr_coin_trigger.on_coin_collect += add_money;
         scr_bomb_trigger.on_bomb_collect += substract_money;
         scr_bomb_trigger.on_bomb_collect_failed += notes;
+        scr_bomb_trigger.on_bomb_drop += substract_bomb_amount;
         
         
     }
@@ -37,6 +38,7 @@ public class scr_game_ui : MonoBehaviour
         scr_coin_trigger.on_coin_collect -= add_money;
         scr_bomb_trigger.on_bomb_collect -= substract_money;
         scr_bomb_trigger.on_bomb_collect_failed -= notes;
+        scr_bomb_trigger.on_bomb_drop -= substract_bomb_amount;
     }
 
     private void add_money()
@@ -47,15 +49,25 @@ public class scr_game_ui : MonoBehaviour
         {
             bomb_trigger.greencolored_bomb_textasset();
         }
+        else
+        {
+            bomb_trigger.redcolored_bomb_textasset();
+        }
     }
 
     private void substract_money()
     { 
         money_score = money_score - bomb_trigger.bomb_cost_value;
         moneyscore_text_asset.text = money_score.ToString();
-        bomb_trigger.inventory_bomb_amount++;
         bomb_amount_text_asset.text = bomb_trigger.inventory_bomb_amount.ToString();
-        bomb_trigger.greencolored_bomb_textasset();
+        if (money_score < bomb_trigger.bomb_cost_value)
+        {
+            bomb_trigger.redcolored_bomb_textasset();
+        }
+        else
+        {
+            bomb_trigger.greencolored_bomb_textasset();
+        }
     }
 
     private void notes()
@@ -66,13 +78,16 @@ public class scr_game_ui : MonoBehaviour
             StartCoroutine(notes_fadeout());
     }    
 
+    private void substract_bomb_amount()
+    {
+        Debug.Log(bomb_trigger.inventory_bomb_amount);
+        bomb_amount_text_asset.text = bomb_trigger.inventory_bomb_amount.ToString();
+    }
     IEnumerator notes_fadeout()
     {
-        Debug.Log("geht in fadeout");
         yield return new WaitForSeconds(4f);
         notes_gameobj.SetActive(false);
         notes_text_asset.color = Color.white;
-        Debug.Log("Fadeout");
     }
     #endregion
 }
