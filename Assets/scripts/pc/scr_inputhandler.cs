@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
+using System;
 
 public class scr_inputhandler : MonoBehaviour
 {
@@ -13,7 +14,8 @@ public class scr_inputhandler : MonoBehaviour
 
     [SerializeField] private GameObject pause_menu_canvas;
 
-    [SerializeField] private GameObject player_cam;
+    private player_controller p_controller;
+
     public Rigidbody rb;
 
     private bool posleft = false;
@@ -30,8 +32,13 @@ public class scr_inputhandler : MonoBehaviour
 
     public bool is_interact = false;
 
+    public static event Action is_dropping_bomb;
+
     CharacterController cc;
+
+    Animator anim;
     #endregion
+
     
     private void Awake()
     {
@@ -40,9 +47,8 @@ public class scr_inputhandler : MonoBehaviour
         interact_action = InputSystem.actions.FindAction("interact");
         jump_action = InputSystem.actions.FindAction("jump");
         pause_menu = InputSystem.actions.FindAction("pause_menu");
-
-        posY_cam = player_cam.transform.position.y;
-        posZ_cam = player_cam.transform.position.z;
+        anim = GetComponent<Animator>();
+        p_controller = FindAnyObjectByType<player_controller>();
 
         posY_player = transform.position.y;
         posZ_player = transform.position.z;
@@ -59,14 +65,12 @@ public class scr_inputhandler : MonoBehaviour
             {
                 posX_player = 0f;
                 transform.position = new Vector3(posX_player, posY_player, posZ_player);
-                player_cam.transform.position = new Vector3(posX_player, posY_cam, posZ_cam);
                 posright = false;
             }
             else
             {
                 posX_player = -2.5f;
                 transform.position = new Vector3(posX_player, posY_player, posZ_player);
-                player_cam.transform.position = new Vector3(posX_player, posY_cam, posZ_cam);
                 posleft = true;
             }
             return;
@@ -81,14 +85,12 @@ public class scr_inputhandler : MonoBehaviour
             {
                 posX_player = 0;
                 transform.position = new Vector3(posX_player, posY_player, posZ_player);
-                player_cam.transform.position = new Vector3(posX_player, posY_cam, posZ_cam);
                 posleft = false;
             }
             else
             {
                 posX_player = 2.5f;
                 transform.position = new Vector3(posX_player, posY_player, posZ_player);
-                player_cam.transform.position = new Vector3(posX_player, posY_cam, posZ_cam);
                 posright = true;
             }
             return;
@@ -100,12 +102,11 @@ public class scr_inputhandler : MonoBehaviour
         if (interact_action.WasPressedThisFrame()) 
         {
             is_interact = true;
-            Debug.Log(is_interact);
+            is_dropping_bomb?.Invoke();
         }
         if (interact_action.WasReleasedThisFrame())
         {
             is_interact = false;
-            Debug.Log(is_interact);
         }
     }
 
@@ -113,7 +114,12 @@ public class scr_inputhandler : MonoBehaviour
     {
         if (jump_action.WasPressedThisFrame())
         {
-            rb.AddForce(Vector3.up, ForceMode.Impulse);
+            if (p_controller.is_player_grounded == true)
+            {
+                rb.AddForce(Vector3.up, ForceMode.Impulse);
+                anim.SetBool("is_jumping", true);
+                p_controller.is_player_grounded = false;
+            }
         }
 
         posY_player = rb.position.y;
@@ -142,6 +148,11 @@ public class scr_inputhandler : MonoBehaviour
             pause_menu_canvas.SetActive(false);
             gamepaused = 0;
         }
+    }
+
+    public void is_grounded()
+    {
+        anim.SetBool("is_jumping", false);
     }
     #endregion
 }

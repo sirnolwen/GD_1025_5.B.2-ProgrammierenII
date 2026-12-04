@@ -17,7 +17,9 @@ public class scr_bomb_trigger : MonoBehaviour
 
     public int inventory_bomb_amount = 0;
 
+    public int dropped_bomb_amount = 0;
 
+    public static event Action on_bomb_drop;
     #endregion
     #region methods
     private void Awake()
@@ -26,6 +28,26 @@ public class scr_bomb_trigger : MonoBehaviour
         redcolored_bomb_textasset();
         game_ui = FindAnyObjectByType<scr_game_ui>();
         inputhandler = FindAnyObjectByType<scr_inputhandler>();
+
+        if(game_ui.money_score >= bomb_cost_value)
+        {
+            greencolored_bomb_textasset();
+        }
+        else
+        {
+            redcolored_bomb_textasset();
+        }
+    }
+
+    private void OnEnable()
+    {
+        scr_inputhandler.is_dropping_bomb += drop_bomb;
+        on_bomb_collect += collect_bomb;
+    }
+
+    private void OnDisable()
+    {
+        scr_inputhandler.is_dropping_bomb -= drop_bomb;
     }
 
     private void OnTriggerStay(Collider other)
@@ -58,6 +80,21 @@ public class scr_bomb_trigger : MonoBehaviour
     public void greencolored_bomb_textasset()
     {
         cost_value_text_asset.color = Color.green;
+    }
+
+    public void drop_bomb()
+    {
+        if(inventory_bomb_amount >= 1)
+        {
+            inventory_bomb_amount--;
+            dropped_bomb_amount++;
+            on_bomb_drop?.Invoke();
+            //playsound
+        }
+    }
+    public void collect_bomb()
+    {
+        inventory_bomb_amount++;
     }
 }
     #endregion
