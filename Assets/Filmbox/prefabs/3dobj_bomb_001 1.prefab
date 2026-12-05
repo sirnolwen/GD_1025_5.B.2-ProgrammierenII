@@ -141,7 +141,7 @@ Transform:
   m_GameObject: {fileID: 5328091506705597880}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0, z: -0, w: 1}
-  m_LocalPosition: {x: -40.301167, y: -48.373447, z: 35.182655}
+  m_LocalPosition: {x: 7, y: -48.373447, z: 35.182655}
   m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -208,6 +208,7 @@ MonoBehaviour:
   bomb_cost_value: 25
   cost_value_text_asset: {fileID: 5026466341110578899}
   inventory_bomb_amount: 0
+  dropped_bomb_amount: 0
 --- !u!1 &6374528592449255415
 GameObject:
   m_ObjectHideFlags: 0

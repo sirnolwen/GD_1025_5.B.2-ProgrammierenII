@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4925771521857012803}
   m_Layer: 0
-  m_Name: 3dobj_coin_pos
+  m_Name: 3dobj_coin_001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -46,6 +46,8 @@ GameObject:
   - component: {fileID: 9180122049885080060}
   - component: {fileID: 5785184071950755390}
   - component: {fileID: 7905636798660242667}
+  - component: {fileID: 956081708078077088}
+  - component: {fileID: 629221616288954810}
   m_Layer: 0
   m_Name: 3dobj_coin_001
   m_TagString: Untagged
@@ -183,3 +185,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::coin_trigger
   coin_money_value: 1
+--- !u!114 &956081708078077088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7604361898067834888}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e96c2524077314c4684d36a0f70fb0e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::scr_ground_movement
+  ground_speed: -14
+--- !u!114 &629221616288954810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7604361898067834888}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0700b71be68aea14c978d27393d09222, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::scr_ground_delete

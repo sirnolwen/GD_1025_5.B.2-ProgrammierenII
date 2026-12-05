@@ -27,8 +27,6 @@ public class scr_inputhandler : MonoBehaviour
     private float posY_player = 0;
     private float posZ_player = 0;
 
-    private float posY_cam = 0;
-    private float posZ_cam = 0;
 
     public bool is_interact = false;
 

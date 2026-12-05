@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 5512796220896338946}
   - component: {fileID: 3707238978041424281}
   m_Layer: 0
-  m_Name: blockade_05
+  m_Name: obstacle_05
   m_TagString: blockade
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
