@@ -5,7 +5,7 @@ using UnityEngine;
 public class scr_bomb_trigger : MonoBehaviour
 {
     #region Deklaration und SerializeField
-    public int bomb_cost_value;
+    public int bomb_cost_value = 60;
 
     [SerializeField] private TMP_Text cost_value_text_asset;
     private scr_game_ui game_ui;
@@ -31,6 +31,7 @@ public class scr_bomb_trigger : MonoBehaviour
 
         if(game_ui.money_score >= bomb_cost_value)
         {
+            Debug.Log("green");
             greencolored_bomb_textasset();
         }
         else
