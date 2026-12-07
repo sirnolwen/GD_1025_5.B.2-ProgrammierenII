@@ -12,8 +12,9 @@ GameObject:
   - component: {fileID: 3270751314634329855}
   - component: {fileID: 2890434781032976353}
   - component: {fileID: 925857793587180944}
-  - component: {fileID: 5512796220896338946}
   - component: {fileID: 3707238978041424281}
+  - component: {fileID: 5311364379116458999}
+  - component: {fileID: 2111607755667952879}
   m_Layer: 0
   m_Name: obstacle_05
   m_TagString: blockade
@@ -115,7 +116,32 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -8470904517839353912, guid: 7e657fb47f89def4893d50235fbb1251, type: 3}
---- !u!54 &5512796220896338946
+--- !u!114 &3707238978041424281
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3596868464635531932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e96c2524077314c4684d36a0f70fb0e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::scr_ground_movement
+  ground_speed: -14
+--- !u!114 &5311364379116458999
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3596868464635531932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0700b71be68aea14c978d27393d09222, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::scr_ground_delete
+--- !u!54 &2111607755667952879
 Rigidbody:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -137,21 +163,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 126
   m_CollisionDetection: 0
---- !u!114 &3707238978041424281
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3596868464635531932}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e96c2524077314c4684d36a0f70fb0e3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::scr_ground_movement
-  ground_speed: -14

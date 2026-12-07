@@ -42,10 +42,8 @@ public class player_controller : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
-        Debug.Log("23");
         if (other.gameObject.CompareTag("ground"))
         {
-            Debug.Log("h");
             inputhandler.is_grounded();
             is_player_grounded = true;
             anim.SetBool("is_jumping", false);
