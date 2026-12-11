@@ -12,8 +12,15 @@ public class scr_coin_trigger : MonoBehaviour
     #region method
     private void OnTriggerEnter(Collider other)
     {
-        Destroy(gameObject);
-        on_coin_collect?.Invoke();
+        if (other.gameObject.CompareTag("Player"))
+        {
+            Destroy(gameObject);
+            on_coin_collect?.Invoke();
+
+
+        }
     }
+
+    ontrigg
 }
     #endregion

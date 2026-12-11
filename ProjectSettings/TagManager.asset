@@ -7,8 +7,9 @@ TagManager:
   - Wall
   - destroy
   - reset_pos
-  - blockade
   - ground
+  - obstacle
+  - collectible
   layers:
   - Default
   - TransparentFX

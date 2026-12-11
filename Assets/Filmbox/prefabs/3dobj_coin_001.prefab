@@ -49,9 +49,10 @@ GameObject:
   - component: {fileID: 956081708078077088}
   - component: {fileID: 629221616288954810}
   - component: {fileID: 7151091281202805966}
+  - component: {fileID: 8824416609813880492}
   m_Layer: 0
   m_Name: 3dobj_coin_001
-  m_TagString: Untagged
+  m_TagString: collectible
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -238,3 +239,15 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 126
   m_CollisionDetection: 0
+--- !u!114 &8824416609813880492
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7604361898067834888}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bbf583f6f041fc4b8b4fde6687210d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::scr_detect_collision_with_obstacles_collectibles

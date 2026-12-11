@@ -15,9 +15,10 @@ GameObject:
   - component: {fileID: 8515952429507674097}
   - component: {fileID: 2322650752640750207}
   - component: {fileID: 5973015975051267783}
+  - component: {fileID: 3432069108507019192}
   m_Layer: 0
   m_Name: obstacle_04
-  m_TagString: blockade
+  m_TagString: obstacle
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -168,3 +169,15 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 126
   m_CollisionDetection: 0
+--- !u!114 &3432069108507019192
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8496019649142876039}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bbf583f6f041fc4b8b4fde6687210d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::scr_detect_collision_with_obstacles_collectibles
