@@ -245,6 +245,54 @@ MonoBehaviour:
   save_text_asset: {fileID: 937965642}
   difficult: 0
   resolution: 0
+--- !u!1 &128771980
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 128771981}
+  - component: {fileID: 128771982}
+  m_Layer: 0
+  m_Name: coin_001_spawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &128771981
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 128771980}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -12.305631, y: 0.00059, z: 120.31354}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 892131883}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &128771982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 128771980}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efa1c957f8c00de43a2cc8523b8df083, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::scr_obstacle_collectible_spawner
+  asset: {fileID: 6015400037239270956, guid: a53746e1fcb8d4845bdf44ba7687f64f, type: 3}
+  spawn_posZ: 24.2
+  spawn_posY: 0.1
+  spawn_repeat: 01000000010000000100000002000000
 --- !u!1 &183666906
 GameObject:
   m_ObjectHideFlags: 0
@@ -2059,6 +2107,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 626894739}
   m_CullTransparentMesh: 1
+--- !u!1 &648125216
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 648125217}
+  - component: {fileID: 648125218}
+  m_Layer: 0
+  m_Name: obstacle_003_spawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &648125217
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 648125216}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -19.679451, y: 0, z: 182.9203}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 892131883}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &648125218
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 648125216}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efa1c957f8c00de43a2cc8523b8df083, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::scr_obstacles_spawner
+  asset: {fileID: 9185933682703771529, guid: a14e030014c2797479a4f074763a65f1, type: 3}
+  spawn_posZ: 261.9
+  spawn_posY: 1
+  spawn_repeat: 0a0000000c0000000800000003000000
 --- !u!1 &665661998
 GameObject:
   m_ObjectHideFlags: 0
@@ -2162,6 +2258,54 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!1 &671689686
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 671689687}
+  - component: {fileID: 671689688}
+  m_Layer: 0
+  m_Name: bomb_001_spawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &671689687
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 671689686}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -11.21389, y: 0.00059, z: 33.87223}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 892131883}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &671689688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 671689686}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efa1c957f8c00de43a2cc8523b8df083, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::scr_obstacle_collectible_spawner
+  asset: {fileID: 6374528592449255415, guid: 5b917df7fac6d07409ab6c6a506ef1fa, type: 3}
+  spawn_posZ: 285.26
+  spawn_posY: 3.41
+  spawn_repeat: 14000000190000001e00000028000000
 --- !u!1 &694219017
 GameObject:
   m_ObjectHideFlags: 0
@@ -2867,7 +3011,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 892131883}
-  - component: {fileID: 892131884}
   m_Layer: 0
   m_Name: spawner
   m_TagString: Untagged
@@ -2887,22 +3030,64 @@ Transform:
   m_LocalPosition: {x: 11.55228, y: 0, z: -24.67094}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 893031882}
+  - {fileID: 2071796230}
+  - {fileID: 648125217}
+  - {fileID: 1709972219}
+  - {fileID: 128771981}
+  - {fileID: 1335558437}
+  - {fileID: 671689687}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &892131884
+--- !u!1 &893031881
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 893031882}
+  - component: {fileID: 893031883}
+  m_Layer: 0
+  m_Name: obstacle_001_spawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &893031882
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 893031881}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -19.679451, y: 0, z: 182.9203}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 892131883}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &893031883
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 892131881}
+  m_GameObject: {fileID: 893031881}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: efa1c957f8c00de43a2cc8523b8df083, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::scr_obstacles_spawner
-  obstacle: {fileID: 9185933682703771529, guid: a14e030014c2797479a4f074763a65f1, type: 3}
+  asset: {fileID: 7806090290845703645, guid: 3957323aa91c82040b253292e61078ed, type: 3}
+  spawn_posZ: 150
+  spawn_posY: 1
+  spawn_repeat: 05000000080000000a00000003000000
 --- !u!1 &918561979
 GameObject:
   m_ObjectHideFlags: 0
@@ -4834,6 +5019,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1323748891}
   m_CullTransparentMesh: 1
+--- !u!1 &1335558436
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1335558437}
+  - component: {fileID: 1335558438}
+  m_Layer: 0
+  m_Name: coin_002_spawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1335558437
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1335558436}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -12.305631, y: 0.00059, z: 120.31354}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 892131883}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1335558438
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1335558436}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efa1c957f8c00de43a2cc8523b8df083, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::scr_obstacle_collectible_spawner
+  asset: {fileID: 6015400037239270956, guid: a53746e1fcb8d4845bdf44ba7687f64f, type: 3}
+  spawn_posZ: 33.2
+  spawn_posY: 0.1
+  spawn_repeat: 02000000020000000200000003000000
 --- !u!1 &1345366676
 GameObject:
   m_ObjectHideFlags: 0
@@ -5700,6 +5933,54 @@ MonoBehaviour:
   titlescreen: {fileID: 774131244}
   game_ui: {fileID: 977380777}
   coin_amount: {fileID: 0}
+--- !u!1 &1709972218
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1709972219}
+  - component: {fileID: 1709972220}
+  m_Layer: 0
+  m_Name: obstacle_004_spawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1709972219
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709972218}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -19.679451, y: 0, z: 182.9203}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 892131883}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1709972220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709972218}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efa1c957f8c00de43a2cc8523b8df083, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::scr_obstacles_spawner
+  asset: {fileID: 8496019649142876039, guid: 3f471ecd7e504a947b8d23e2b448d7eb, type: 3}
+  spawn_posZ: 94.2
+  spawn_posY: 1
+  spawn_repeat: 0a000000050000002d00000019000000
 --- !u!1 &1756182920
 GameObject:
   m_ObjectHideFlags: 0
@@ -6858,6 +7139,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2011525279}
   m_CullTransparentMesh: 1
+--- !u!1 &2071796229
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2071796230}
+  - component: {fileID: 2071796231}
+  m_Layer: 0
+  m_Name: obstacle_002_spawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2071796230
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2071796229}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -19.679451, y: 0, z: 182.9203}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 892131883}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2071796231
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2071796229}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efa1c957f8c00de43a2cc8523b8df083, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::scr_obstacles_spawner
+  asset: {fileID: 5977859598663270040, guid: 108c3c7da5ce40b4da0dec8da579ece0, type: 3}
+  spawn_posZ: 23.6
+  spawn_posY: 1
+  spawn_repeat: 02000000050000000400000003000000
 --- !u!1 &2106757862
 GameObject:
   m_ObjectHideFlags: 0
@@ -7040,6 +7369,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: 3dobj_playercharacter
       objectReference: {fileID: 0}
+    - target: {fileID: 9131372216309196622, guid: 8dfe425da78ef2b439eac4f8819b9da8, type: 3}
+      propertyPath: game_ui
+      value: 
+      objectReference: {fileID: 977380777}
     - target: {fileID: 9136776105142888430, guid: 8dfe425da78ef2b439eac4f8819b9da8, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.04731

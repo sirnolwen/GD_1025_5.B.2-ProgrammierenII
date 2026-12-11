@@ -34,7 +34,7 @@ public class player_controller : MonoBehaviour
     }
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.CompareTag("blockade"))
+        if (other.gameObject.CompareTag("obstacle"))
         {
             win_loss_cond.gameover();
         }
