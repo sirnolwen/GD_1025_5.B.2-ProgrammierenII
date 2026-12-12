@@ -20,8 +20,8 @@ public class scr_scene_manager : MonoBehaviour
     public void start_game()
     {
         titlescreen.SetActive(false);
-        game_ui.SetActive(true);
         Time.timeScale = 1;
+        game_ui.SetActive(true);
     }
 
     public void exit_game()
