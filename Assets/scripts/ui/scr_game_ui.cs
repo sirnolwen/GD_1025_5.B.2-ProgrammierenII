@@ -21,6 +21,7 @@ public class scr_game_ui : MonoBehaviour
     #endregion
 
     #region methods
+
     private void OnEnable()
     {
         coin_trigger = FindAnyObjectByType<scr_coin_trigger>();
@@ -29,8 +30,6 @@ public class scr_game_ui : MonoBehaviour
         scr_bomb_trigger.on_bomb_collect += substract_money;
         scr_bomb_trigger.on_bomb_collect_failed += notes;
         scr_bomb_trigger.on_bomb_drop += substract_bomb_amount;
-        
-        
     }
 
     private void OnDisable()

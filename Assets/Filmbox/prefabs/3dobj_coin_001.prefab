@@ -9,9 +9,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4925771521857012803}
+  - component: {fileID: 153855234162850801}
   m_Layer: 0
   m_Name: 3dobj_coin_001
-  m_TagString: Untagged
+  m_TagString: collectible
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -32,6 +33,19 @@ Transform:
   - {fileID: 6323231693107118302}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &153855234162850801
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6015400037239270956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e96c2524077314c4684d36a0f70fb0e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::scr_ground_movement
+  ground_speed: -14
 --- !u!1 &7604361898067834888
 GameObject:
   m_ObjectHideFlags: 0
@@ -43,13 +57,12 @@ GameObject:
   - component: {fileID: 6323231693107118302}
   - component: {fileID: 4464186839467461769}
   - component: {fileID: 7742021413403730036}
-  - component: {fileID: 9180122049885080060}
   - component: {fileID: 5785184071950755390}
-  - component: {fileID: 7905636798660242667}
-  - component: {fileID: 956081708078077088}
-  - component: {fileID: 629221616288954810}
   - component: {fileID: 7151091281202805966}
+  - component: {fileID: 7905636798660242667}
+  - component: {fileID: 629221616288954810}
   - component: {fileID: 8824416609813880492}
+  - component: {fileID: 9180122049885080060}
   m_Layer: 0
   m_Name: 3dobj_coin_001
   m_TagString: collectible
@@ -130,28 +143,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!95 &9180122049885080060
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7604361898067834888}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 675bf47c1e5840c4e99ea428bdfbc997, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 1
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!64 &5785184071950755390
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -174,44 +165,6 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 2159703810824169821, guid: 5cd06122869faa54c9b72d00ab51cc46, type: 3}
---- !u!114 &7905636798660242667
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7604361898067834888}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f5a636f5364d7cd409a189b9aeeb1a87, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::coin_trigger
-  coin_money_value: 1
---- !u!114 &956081708078077088
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7604361898067834888}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e96c2524077314c4684d36a0f70fb0e3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::scr_ground_movement
-  ground_speed: -14
---- !u!114 &629221616288954810
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7604361898067834888}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0700b71be68aea14c978d27393d09222, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::scr_ground_delete
 --- !u!54 &7151091281202805966
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -239,6 +192,31 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 126
   m_CollisionDetection: 0
+--- !u!114 &7905636798660242667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7604361898067834888}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5a636f5364d7cd409a189b9aeeb1a87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::coin_trigger
+  coin_money_value: 1
+--- !u!114 &629221616288954810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7604361898067834888}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0700b71be68aea14c978d27393d09222, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::scr_ground_delete
 --- !u!114 &8824416609813880492
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -251,3 +229,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bbf583f6f041fc4b8b4fde6687210d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::scr_detect_collision_with_obstacles_collectibles
+--- !u!95 &9180122049885080060
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7604361898067834888}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 675bf47c1e5840c4e99ea428bdfbc997, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 1
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

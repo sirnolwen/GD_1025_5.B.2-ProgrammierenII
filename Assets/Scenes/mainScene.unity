@@ -290,7 +290,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::scr_obstacle_collectible_spawner
   asset: {fileID: 6015400037239270956, guid: a53746e1fcb8d4845bdf44ba7687f64f, type: 3}
-  spawn_posZ: 24.2
+  spawn_posZ: 130
   spawn_posY: 0.1
   spawn_repeat: 01000000010000000100000002000000
 --- !u!1 &183666906
@@ -2304,7 +2304,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::scr_obstacle_collectible_spawner
   asset: {fileID: 6374528592449255415, guid: 5b917df7fac6d07409ab6c6a506ef1fa, type: 3}
   spawn_posZ: 285.26
-  spawn_posY: 3.41
+  spawn_posY: 1
   spawn_repeat: 14000000190000001e00000028000000
 --- !u!1 &694219017
 GameObject:
@@ -5064,7 +5064,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::scr_obstacle_collectible_spawner
   asset: {fileID: 6015400037239270956, guid: a53746e1fcb8d4845bdf44ba7687f64f, type: 3}
-  spawn_posZ: 33.2
+  spawn_posZ: 135
   spawn_posY: 0.1
   spawn_repeat: 02000000020000000200000003000000
 --- !u!1 &1345366676
@@ -5978,7 +5978,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::scr_obstacles_spawner
   asset: {fileID: 8496019649142876039, guid: 3f471ecd7e504a947b8d23e2b448d7eb, type: 3}
-  spawn_posZ: 94.2
+  spawn_posZ: 120
   spawn_posY: 1
   spawn_repeat: 0a000000050000002d00000019000000
 --- !u!1 &1756182920

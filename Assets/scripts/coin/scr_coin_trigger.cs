@@ -16,11 +16,7 @@ public class scr_coin_trigger : MonoBehaviour
         {
             Destroy(gameObject);
             on_coin_collect?.Invoke();
-
-
         }
     }
-
-    ontrigg
 }
     #endregion

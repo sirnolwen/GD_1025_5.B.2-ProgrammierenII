@@ -29,9 +29,8 @@ public class scr_bomb_trigger : MonoBehaviour
         game_ui = FindAnyObjectByType<scr_game_ui>();
         inputhandler = FindAnyObjectByType<scr_inputhandler>();
 
-        if(game_ui.money_score >= bomb_cost_value)
+        if (game_ui.money_score >= bomb_cost_value)
         {
-            Debug.Log("green");
             greencolored_bomb_textasset();
         }
         else
@@ -49,6 +48,7 @@ public class scr_bomb_trigger : MonoBehaviour
     private void OnDisable()
     {
         scr_inputhandler.is_dropping_bomb -= drop_bomb;
+        on_bomb_collect -= collect_bomb;
     }
 
     private void OnTriggerStay(Collider other)
@@ -85,7 +85,7 @@ public class scr_bomb_trigger : MonoBehaviour
 
     public void drop_bomb()
     {
-        if(inventory_bomb_amount >= 1)
+        if (inventory_bomb_amount >= 1)
         {
             inventory_bomb_amount--;
             dropped_bomb_amount++;
