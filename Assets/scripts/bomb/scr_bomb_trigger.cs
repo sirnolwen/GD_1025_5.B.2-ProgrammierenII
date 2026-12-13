@@ -8,6 +8,8 @@ public class scr_bomb_trigger : MonoBehaviour
     public int bomb_cost_value = 60;
 
     [SerializeField] private TMP_Text cost_value_text_asset;
+
+    [SerializeField] private GameObject bomb_to_drop;
     private scr_game_ui game_ui;
 
     private scr_inputhandler inputhandler;
@@ -89,6 +91,8 @@ public class scr_bomb_trigger : MonoBehaviour
         {
             inventory_bomb_amount--;
             dropped_bomb_amount++;
+            //Instantiate(bomb_to_drop);
+            //bomb_to_drop.transform.position = new Vector3(-0.04731f, 0.901f, 0.5783f);
             on_bomb_drop?.Invoke();
             //playsound
         }
@@ -96,6 +100,7 @@ public class scr_bomb_trigger : MonoBehaviour
     public void collect_bomb()
     {
         inventory_bomb_amount++;
+
     }
 }
     #endregion

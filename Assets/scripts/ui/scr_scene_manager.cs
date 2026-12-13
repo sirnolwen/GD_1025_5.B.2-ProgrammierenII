@@ -15,13 +15,11 @@ public class scr_scene_manager : MonoBehaviour
     private void Awake()
     {
         Time.timeScale = 0;
-        game_ui.SetActive(false);
     }
     public void start_game()
     {
         titlescreen.SetActive(false);
         Time.timeScale = 1;
-        game_ui.SetActive(true);
     }
 
     public void exit_game()

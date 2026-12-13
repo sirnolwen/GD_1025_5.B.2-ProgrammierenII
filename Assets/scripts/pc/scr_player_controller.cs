@@ -2,7 +2,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class player_controller : MonoBehaviour
+public class scr_player_controller : MonoBehaviour
 {
     scr_inputhandler inputhandler;
 
