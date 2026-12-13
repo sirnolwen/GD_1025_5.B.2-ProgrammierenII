@@ -14,7 +14,7 @@ public class scr_inputhandler : MonoBehaviour
 
     [SerializeField] private GameObject pause_menu_canvas;
 
-    private player_controller p_controller;
+    private scr_player_controller p_controller;
 
     public Rigidbody rb;
 
@@ -46,7 +46,7 @@ public class scr_inputhandler : MonoBehaviour
         jump_action = InputSystem.actions.FindAction("jump");
         pause_menu = InputSystem.actions.FindAction("pause_menu");
         anim = GetComponent<Animator>();
-        p_controller = FindAnyObjectByType<player_controller>();
+        p_controller = FindAnyObjectByType<scr_player_controller>();
 
         posY_player = transform.position.y;
         posZ_player = transform.position.z;
@@ -132,7 +132,6 @@ public class scr_inputhandler : MonoBehaviour
         if (pause_menu.WasPressedThisFrame() && gamepaused == 1)
         {
             Time.timeScale = 0;
-            //Debug.Log(gamepaused);
             pause_menu_canvas.SetActive(true);
         }
     }
