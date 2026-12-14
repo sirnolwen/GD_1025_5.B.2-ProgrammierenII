@@ -5,39 +5,30 @@ using System;
 
 public class scr_inputhandler : MonoBehaviour
 {
-    #region Deklaration
+    #region Skript Inputs, SerializeField, Events, Deklaration
     InputAction dodge_r_action;
     InputAction dodge_l_action;
     InputAction interact_action;
     InputAction jump_action;
     InputAction pause_menu;
+    private scr_player_controller player_controller;
+    public Rigidbody rb;
+    private Animator anim;
 
     [SerializeField] private GameObject pause_menu_canvas;
 
-    private scr_player_controller p_controller;
+    public static event Action is_dropping_bomb;
 
-    public Rigidbody rb;
-
-    private bool posleft = false;
-    private bool posright = false;
-
+    private bool is_posleft = false;
+    private bool is_posright = false;
     private int gamepaused = 0;
-
     private float posX_player = 0;
     private float posY_player = 0;
     private float posZ_player = 0;
-
-
     public bool is_interact = false;
-
-    public static event Action is_dropping_bomb;
-
-    CharacterController cc;
-
-    Animator anim;
     #endregion
 
-    
+    #region methods
     private void Awake()
     {
         dodge_r_action = InputSystem.actions.FindAction("dodge_right");
@@ -46,30 +37,31 @@ public class scr_inputhandler : MonoBehaviour
         jump_action = InputSystem.actions.FindAction("jump");
         pause_menu = InputSystem.actions.FindAction("pause_menu");
         anim = GetComponent<Animator>();
-        p_controller = FindAnyObjectByType<scr_player_controller>();
+        player_controller = FindAnyObjectByType<scr_player_controller>();
 
         posY_player = transform.position.y;
         posZ_player = transform.position.z;
 
         rb = GetComponent<Rigidbody>();
     }
+    #endregion
 
-    #region Spieler Interaktion Methoden
+    #region methods
     public void dodge_left()
     {
         if (dodge_l_action.WasPressedThisFrame())
         {
-            if (posright == true)
+            if (is_posright == true)
             {
                 posX_player = 0f;
                 transform.position = new Vector3(posX_player, posY_player, posZ_player);
-                posright = false;
+                is_posright = false;
             }
             else
             {
                 posX_player = -2.5f;
                 transform.position = new Vector3(posX_player, posY_player, posZ_player);
-                posleft = true;
+                is_posleft = true;
             }
             return;
         }
@@ -79,17 +71,17 @@ public class scr_inputhandler : MonoBehaviour
     {
         if (dodge_r_action.WasPressedThisFrame())
         {
-            if (posleft == true)
+            if (is_posleft == true)
             {
                 posX_player = 0;
                 transform.position = new Vector3(posX_player, posY_player, posZ_player);
-                posleft = false;
+                is_posleft = false;
             }
             else
             {
                 posX_player = 2.5f;
                 transform.position = new Vector3(posX_player, posY_player, posZ_player);
-                posright = true;
+                is_posright = true;
             }
             return;
         }
@@ -112,11 +104,11 @@ public class scr_inputhandler : MonoBehaviour
     {
         if (jump_action.WasPressedThisFrame())
         {
-            if (p_controller.is_player_grounded == true)
+            if (player_controller.is_player_grounded == true)
             {
                 rb.AddForce(Vector3.up, ForceMode.Impulse);
                 anim.SetBool("is_jumping", true);
-                p_controller.is_player_grounded = false;
+                player_controller.is_player_grounded = false;
             }
         }
 
@@ -151,5 +143,6 @@ public class scr_inputhandler : MonoBehaviour
     {
         anim.SetBool("is_jumping", false);
     }
+
     #endregion
 }

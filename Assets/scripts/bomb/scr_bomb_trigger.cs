@@ -4,40 +4,37 @@ using UnityEngine;
 
 public class scr_bomb_trigger : MonoBehaviour
 {
-    #region Deklaration und SerializeField
-    public int bomb_cost_value = 60;
-
-    [SerializeField] private TMP_Text cost_value_text_asset;
-
-    [SerializeField] private GameObject bomb_to_drop;
+    #region Skript Inputs, SerializeField, Events, Deklaration
     private scr_game_ui game_ui;
-
     private scr_inputhandler inputhandler;
 
+    [SerializeField] private TMP_Text bomb_cost_value_textasset;
+    [SerializeField] private GameObject bomb_to_drop;
+    
+    public static event Action on_bomb_drop;
     public static event Action on_bomb_collect;
     public static event Action on_bomb_collect_failed;
 
     public int inventory_bomb_amount = 0;
-
     public int dropped_bomb_amount = 0;
-
-    public static event Action on_bomb_drop;
+    public int bomb_cost_value = 60;
     #endregion
+
     #region methods
     private void Awake()
     {
-        cost_value_text_asset.text = "Cost: " + bomb_cost_value.ToString() + "C$";
-        redcolored_bomb_textasset();
+        bomb_cost_value_textasset.text = "Cost: " + bomb_cost_value.ToString() + "C$";
+        color_bomb_cost_textasset_red();
         game_ui = FindAnyObjectByType<scr_game_ui>();
         inputhandler = FindAnyObjectByType<scr_inputhandler>();
 
         if (game_ui.money_score >= bomb_cost_value)
         {
-            greencolored_bomb_textasset();
+            color_bomb_cost_textasset_green();
         }
         else
         {
-            redcolored_bomb_textasset();
+            color_bomb_cost_textasset_red();
         }
     }
 
@@ -70,19 +67,19 @@ public class scr_bomb_trigger : MonoBehaviour
         }
     }
 
-    public void update_text_asset()
+    public void update_bomb_cost_text_asset()
     {
-        cost_value_text_asset.text = "Cost: " + bomb_cost_value.ToString() + "C$";
+        bomb_cost_value_textasset.text = "Cost: " + bomb_cost_value.ToString() + "C$";
     }
 
-    public void redcolored_bomb_textasset()
+    public void color_bomb_cost_textasset_red()
     {
-        cost_value_text_asset.color = Color.red;
+        bomb_cost_value_textasset.color = Color.red;
     }
 
-    public void greencolored_bomb_textasset()
+    public void color_bomb_cost_textasset_green()
     {
-        cost_value_text_asset.color = Color.green;
+        bomb_cost_value_textasset.color = Color.green;
     }
 
     public void drop_bomb()
@@ -100,7 +97,6 @@ public class scr_bomb_trigger : MonoBehaviour
     public void collect_bomb()
     {
         inventory_bomb_amount++;
-
     }
 }
     #endregion

@@ -14,8 +14,6 @@ public class scr_ground_generator : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        //Wenn der Spieler in die Triggerbox coll_ground_createinstance kollidiert, dann wird an der in Vector 3
-        //angegebene Position eine Instance des Ground Assets erzeugt. 
         if (other.gameObject.CompareTag("Player"))
         {
             posY_ground = ground_pos.transform.position.y;

@@ -4,12 +4,13 @@ using UnityEngine;
 public class scr_coin_trigger : MonoBehaviour
 {
     #region Deklaration
-    public int coin_money_value = 1;
-
     private AudioSource audio_source;
 
     public static event Action on_coin_collect;
+
+    public int coin_money_value = 1;
     #endregion
+
     private void Awake()
     {
         audio_source = GetComponent<AudioSource>();

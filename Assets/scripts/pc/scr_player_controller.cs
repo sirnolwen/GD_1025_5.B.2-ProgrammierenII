@@ -4,18 +4,17 @@ using UnityEngine.InputSystem;
 
 public class scr_player_controller : MonoBehaviour
 {
-    scr_inputhandler inputhandler;
-
-    [SerializeField] public float run_speed = 1.0f;
-
-    [SerializeField] public float jump_height = 1.0f;
-
+    #region Skript Inputs, SerializeField, Events, Deklaration
+    private scr_inputhandler inputhandler;
     private scr_win_loss_condition win_loss_cond;
+    private Animator anim;
 
+    public float run_speed = 1.0f;
+    public float jump_height = 1.0f;
     public bool is_player_grounded = false;
+    #endregion
 
-    Animator anim;
-
+    #region methods
     private void Awake()
     {
         inputhandler = GetComponent<scr_inputhandler>();
@@ -49,4 +48,5 @@ public class scr_player_controller : MonoBehaviour
             anim.SetBool("is_jumping", false);
         }
     }
+    #endregion
 }
