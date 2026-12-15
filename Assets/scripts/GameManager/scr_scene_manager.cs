@@ -10,8 +10,6 @@ public class scr_scene_manager : MonoBehaviour
 
     [SerializeField] private GameObject game_ui;
 
-    [SerializeField] private GameObject coin_amount;
-
     private void Awake()
     {
         Time.timeScale = 0;
@@ -37,6 +35,5 @@ public class scr_scene_manager : MonoBehaviour
     {
         SceneManager.LoadScene(0);
         start_game();
-        Debug.Log("game restart");
     }
 }

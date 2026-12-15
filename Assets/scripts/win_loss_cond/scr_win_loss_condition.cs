@@ -2,16 +2,14 @@ using UnityEngine;
 
 public class scr_win_loss_condition : MonoBehaviour
 {
-    [SerializeField] private GameObject gameoverscreen;
+    [SerializeField] private GameObject game_over_screen;
 
     [SerializeField] private GameObject pause_menu;
 
     [SerializeField] private GameObject win_screen;
-    private scr_bomb_trigger bomb_trigger;
 
     private void Awake()
     {
-        bomb_trigger = FindAnyObjectByType<scr_bomb_trigger>();
         win_screen.SetActive(false);
     }
 
@@ -24,7 +22,7 @@ public class scr_win_loss_condition : MonoBehaviour
     public void gameover()
     {
         Time.timeScale = 0f;
-        gameoverscreen.SetActive(true);
+        game_over_screen.SetActive(true);
         pause_menu.SetActive(true);
     }
 }

@@ -5,21 +5,16 @@ using UnityEngine;
 public class scr_game_ui : MonoBehaviour
 {
     #region SerializeField und Deklaration
-    //Input des cost_value_text_asset des game_ui
+    private scr_bomb_trigger bomb_trigger;
+    private scr_coin_trigger coin_trigger;
+    private scr_win_loss_condition win_loss_cond;
+
     [SerializeField] private TMP_Text moneyscore_text_asset;
     [SerializeField] private TMP_Text bomb_amount_text_asset;
     [SerializeField] private TMP_Text notes_text_asset;
     [SerializeField] private GameObject notes_gameobj;
 
-    //Verweis auf die Scripte der Bombe und des Coins
-    private scr_bomb_trigger bomb_trigger;
-    private scr_coin_trigger coin_trigger;
-
-    private scr_win_loss_condition win_loss_cond;
-
-    //Eine lokale Variable, die den money score angeben soll. 
     public int money_score = 0;
-
     #endregion
 
     #region methods
@@ -31,7 +26,7 @@ public class scr_game_ui : MonoBehaviour
         win_loss_cond = FindAnyObjectByType<scr_win_loss_condition>();
         scr_coin_trigger.on_coin_collect += add_money;
         scr_bomb_trigger.on_bomb_collect += substract_money;
-        scr_bomb_trigger.on_bomb_collect_failed += notes;
+        scr_bomb_trigger.on_bomb_collect_failed += update_note_not_enough_money;
         scr_bomb_trigger.on_bomb_drop += substract_bomb_amount;
     }
 
@@ -39,7 +34,7 @@ public class scr_game_ui : MonoBehaviour
     {
         scr_coin_trigger.on_coin_collect -= add_money;
         scr_bomb_trigger.on_bomb_collect -= substract_money;
-        scr_bomb_trigger.on_bomb_collect_failed -= notes;
+        scr_bomb_trigger.on_bomb_collect_failed -= update_note_not_enough_money;
         scr_bomb_trigger.on_bomb_drop -= substract_bomb_amount;
     }
 
@@ -50,11 +45,11 @@ public class scr_game_ui : MonoBehaviour
         
         if (money_score >= bomb_trigger.bomb_cost_value)
         {
-            bomb_trigger.greencolored_bomb_textasset();
+            bomb_trigger.color_bomb_cost_textasset_green();
         }
         else
         {
-            bomb_trigger.redcolored_bomb_textasset();
+            bomb_trigger.color_bomb_cost_textasset_red();
         }
     }
 
@@ -65,15 +60,15 @@ public class scr_game_ui : MonoBehaviour
         bomb_amount_text_asset.text = bomb_trigger.inventory_bomb_amount.ToString();
         if (money_score < bomb_trigger.bomb_cost_value)
         {
-            bomb_trigger.redcolored_bomb_textasset();
+            bomb_trigger.color_bomb_cost_textasset_red();
         }
         else
         {
-            bomb_trigger.greencolored_bomb_textasset();
+            bomb_trigger.color_bomb_cost_textasset_green();
         }
     }
 
-    private void notes()
+    private void update_note_not_enough_money()
     {
             notes_gameobj.SetActive(true);
             notes_text_asset.text = "not enough money";
