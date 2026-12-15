@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3225376350776343598}
   - component: {fileID: 33676156865058545}
   - component: {fileID: 6706914522320487016}
+  - component: {fileID: 7171217143718453792}
   m_Layer: 0
   m_Name: 3dobj_ground_006
   m_TagString: ground
@@ -112,6 +113,27 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1501.4899, y: 0, z: 2600.4038}
   m_Center: {x: 0, y: -181.9413, z: 0}
+--- !u!65 &7171217143718453792
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1181966794956074810}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1501.4899, y: 0, z: 2600.4038}
+  m_Center: {x: 0, y: -181.9413, z: 0}
 --- !u!1 &2690872587647314565
 GameObject:
   m_ObjectHideFlags: 0
@@ -124,6 +146,7 @@ GameObject:
   - component: {fileID: 889005292408433495}
   - component: {fileID: 3452940151378729477}
   - component: {fileID: 7122520807192408954}
+  - component: {fileID: 5658540873169030914}
   m_Layer: 0
   m_Name: 3dobj_ground_003
   m_TagString: ground
@@ -224,6 +247,27 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1501.4899, y: 0, z: 2600.4038}
   m_Center: {x: 0, y: -181.9413, z: 0}
+--- !u!65 &5658540873169030914
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2690872587647314565}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1501.4899, y: 0, z: 2600.4038}
+  m_Center: {x: 0, y: -181.9413, z: 0}
 --- !u!1 &3122529841480129456
 GameObject:
   m_ObjectHideFlags: 0
@@ -236,6 +280,7 @@ GameObject:
   - component: {fileID: 2967475624501771925}
   - component: {fileID: 4201367856970773034}
   - component: {fileID: 4000679574309121072}
+  - component: {fileID: 2397312790522544091}
   m_Layer: 0
   m_Name: 3dobj_ground_005
   m_TagString: ground
@@ -336,6 +381,27 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1501.4899, y: 0, z: 2600.4038}
   m_Center: {x: 0, y: -181.9413, z: 0}
+--- !u!65 &2397312790522544091
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3122529841480129456}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1501.4899, y: 0, z: 2600.4038}
+  m_Center: {x: 0, y: -181.9413, z: 0}
 --- !u!1 &3157367359809230380
 GameObject:
   m_ObjectHideFlags: 0
@@ -348,6 +414,7 @@ GameObject:
   - component: {fileID: 1616491249283791917}
   - component: {fileID: 729099132934107514}
   - component: {fileID: 2221318096235138810}
+  - component: {fileID: 3549431364283322479}
   m_Layer: 0
   m_Name: 3dobj_ground_001
   m_TagString: ground
@@ -448,6 +515,27 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1501.4899, y: 0, z: 2600.4038}
   m_Center: {x: 0, y: -181.9413, z: 0}
+--- !u!65 &3549431364283322479
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3157367359809230380}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1501.4899, y: 0, z: 2600.4038}
+  m_Center: {x: 0, y: -181.9413, z: 0}
 --- !u!1 &4357918714482672667
 GameObject:
   m_ObjectHideFlags: 0
@@ -460,6 +548,7 @@ GameObject:
   - component: {fileID: 6506815657575889299}
   - component: {fileID: 2351998732032473877}
   - component: {fileID: 837099500153029049}
+  - component: {fileID: 3353041511086225995}
   m_Layer: 0
   m_Name: 3dobj_ground_004
   m_TagString: ground
@@ -560,6 +649,27 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1501.4899, y: 0, z: 2600.4038}
   m_Center: {x: 0, y: -181.9413, z: 0}
+--- !u!65 &3353041511086225995
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4357918714482672667}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1501.4899, y: 0, z: 2600.4038}
+  m_Center: {x: 0, y: -181.9413, z: 0}
 --- !u!1 &4458787717567451026
 GameObject:
   m_ObjectHideFlags: 0
@@ -574,9 +684,10 @@ GameObject:
   - component: {fileID: 5219044170431333367}
   - component: {fileID: 769768842257218689}
   - component: {fileID: 2059345178991355115}
+  - component: {fileID: 9147232516653338941}
   m_Layer: 0
   m_Name: 3dobj_ground_001
-  m_TagString: Untagged
+  m_TagString: ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -686,6 +797,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::scr_ground_movement
   ground_speed: -14
+--- !u!65 &9147232516653338941
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4458787717567451026}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1501.4899, y: 0, z: 2600.4038}
+  m_Center: {x: 0, y: -181.9413, z: 0}
 --- !u!1 &6458725627626704684
 GameObject:
   m_ObjectHideFlags: 0
@@ -829,6 +961,7 @@ GameObject:
   - component: {fileID: 5046863571651269789}
   - component: {fileID: 7681623881835853257}
   - component: {fileID: 2349387914760084910}
+  - component: {fileID: 588563592865268365}
   m_Layer: 0
   m_Name: 3dobj_ground_007
   m_TagString: ground
@@ -929,6 +1062,27 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1501.4899, y: 0, z: 2600.4038}
   m_Center: {x: 0, y: -181.9413, z: 0}
+--- !u!65 &588563592865268365
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8033013843443998558}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1501.4899, y: 0, z: 2600.4038}
+  m_Center: {x: 0, y: -181.9413, z: 0}
 --- !u!1 &9014619904271108669
 GameObject:
   m_ObjectHideFlags: 0
@@ -941,6 +1095,7 @@ GameObject:
   - component: {fileID: 212849093485427806}
   - component: {fileID: 293392763213647925}
   - component: {fileID: 3120377964589898257}
+  - component: {fileID: 916373387952960582}
   m_Layer: 0
   m_Name: 3dobj_ground_002
   m_TagString: ground
@@ -1036,6 +1191,27 @@ BoxCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1501.4899, y: 0, z: 2600.4038}
+  m_Center: {x: 0, y: -181.9413, z: 0}
+--- !u!65 &916373387952960582
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9014619904271108669}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3

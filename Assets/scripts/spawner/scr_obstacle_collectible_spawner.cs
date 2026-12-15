@@ -7,9 +7,7 @@ public class scr_obstacle_collectible_spawner : MonoBehaviour
 {
     #region SerializeField, Deklaration
     [SerializeField] private GameObject asset;
-
     [SerializeField] private float spawn_posZ = 285.26f;
-
     [SerializeField] private float spawn_posY = 3.41f;
     [SerializeField] int[] spawn_repeat = new int[4];
 

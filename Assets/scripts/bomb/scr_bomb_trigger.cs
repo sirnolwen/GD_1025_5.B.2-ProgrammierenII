@@ -52,18 +52,22 @@ public class scr_bomb_trigger : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
-        if (game_ui.money_score >= bomb_cost_value && inputhandler.is_interact == true)
+        if (other.gameObject.CompareTag("Player"))
         {
-            inputhandler.is_interact = false;
-            Destroy(gameObject);
-            on_bomb_collect?.Invoke();
-            return;
-        }
 
-        if (game_ui.money_score < bomb_cost_value && inputhandler.is_interact == true)
-        {
-            inputhandler.is_interact = false;
-            on_bomb_collect_failed?.Invoke();
+            if (game_ui.money_score >= bomb_cost_value && inputhandler.is_interact == true)
+            {
+                inputhandler.is_interact = false;
+                Destroy(gameObject);
+                on_bomb_collect?.Invoke();
+                return;
+            }
+
+            if (game_ui.money_score < bomb_cost_value && inputhandler.is_interact == true)
+            {
+                inputhandler.is_interact = false;
+                on_bomb_collect_failed?.Invoke();
+            }
         }
     }
 

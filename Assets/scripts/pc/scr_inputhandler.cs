@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 using System;
+using Unity.VisualScripting;
 
 public class scr_inputhandler : MonoBehaviour
 {
@@ -26,6 +27,7 @@ public class scr_inputhandler : MonoBehaviour
     private float posY_player = 0;
     private float posZ_player = 0;
     public bool is_interact = false;
+    private bool is_player_grounded = false;
     #endregion
 
     #region methods
@@ -102,16 +104,12 @@ public class scr_inputhandler : MonoBehaviour
 
     public void jump()
     {
-        if (jump_action.WasPressedThisFrame())
+        if (jump_action.WasPressedThisFrame() && is_player_grounded == false)
         {
-            if (player_controller.is_player_grounded == true)
-            {
-                rb.AddForce(Vector3.up, ForceMode.Impulse);
-                anim.SetBool("is_jumping", true);
-                player_controller.is_player_grounded = false;
-            }
+            is_player_grounded = true;
+            rb.AddForce(Vector3.up, ForceMode.Impulse);
+            anim.SetBool("is_jumping", true);
         }
-
         posY_player = rb.position.y;
     }
     public void open_pause_menu()
@@ -144,5 +142,19 @@ public class scr_inputhandler : MonoBehaviour
         anim.SetBool("is_jumping", false);
     }
 
+    private void OnTriggerStay(Collider other)
+    {
+        if (other.gameObject.CompareTag("ground"))
+        {
+            Debug.Log(is_player_grounded);
+            is_player_grounded = false;
+            is_grounded();
+        }
+    }
+
+    //private void Update()
+    //{
+    //    Debug.Log(is_player_grounded);
+    //}
     #endregion
 }
