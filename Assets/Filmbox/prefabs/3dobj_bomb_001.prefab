@@ -212,9 +212,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::scr_bomb_trigger
   bomb_cost_value_textasset: {fileID: 5026466341110578899}
   bomb_to_drop: {fileID: 6374528592449255415}
-  inventory_bomb_amount: 0
-  dropped_bomb_amount: 0
-  bomb_cost_value: 30
+  bomb_cost_value: 0
 --- !u!1 &6374528592449255415
 GameObject:
   m_ObjectHideFlags: 0

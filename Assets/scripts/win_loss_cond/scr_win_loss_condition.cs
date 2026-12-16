@@ -23,6 +23,5 @@ public class scr_win_loss_condition : MonoBehaviour
     {
         Time.timeScale = 0f;
         game_over_screen.SetActive(true);
-        pause_menu.SetActive(true);
     }
 }

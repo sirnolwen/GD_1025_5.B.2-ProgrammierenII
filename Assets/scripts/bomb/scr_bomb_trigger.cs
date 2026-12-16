@@ -15,8 +15,8 @@ public class scr_bomb_trigger : MonoBehaviour
     public static event Action on_bomb_collect;
     public static event Action on_bomb_collect_failed;
 
-    public int inventory_bomb_amount = 0;
-    public int dropped_bomb_amount = 0;
+    public int inventory_bomb_amount { get; private set; } = 0;
+    public int dropped_bomb_amount { get; private set; } = 0;
     public int bomb_cost_value = 60;
     #endregion
 
@@ -55,17 +55,15 @@ public class scr_bomb_trigger : MonoBehaviour
         if (other.gameObject.CompareTag("Player"))
         {
 
-            if (game_ui.money_score >= bomb_cost_value && inputhandler.is_interact == true)
+            if (game_ui.money_score >= bomb_cost_value)
             {
-                inputhandler.is_interact = false;
                 Destroy(gameObject);
                 on_bomb_collect?.Invoke();
                 return;
             }
 
-            if (game_ui.money_score < bomb_cost_value && inputhandler.is_interact == true)
+            if (game_ui.money_score < bomb_cost_value)
             {
-                inputhandler.is_interact = false;
                 on_bomb_collect_failed?.Invoke();
             }
         }
@@ -95,6 +93,7 @@ public class scr_bomb_trigger : MonoBehaviour
             //Instantiate(bomb_to_drop);
             //bomb_to_drop.transform.position = new Vector3(-0.04731f, 0.901f, 0.5783f);
             on_bomb_drop?.Invoke();
+            Debug.Log(dropped_bomb_amount);
             //playsound
         }
     }

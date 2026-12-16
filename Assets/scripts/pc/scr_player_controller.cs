@@ -8,8 +8,8 @@ public class scr_player_controller : MonoBehaviour
     private scr_inputhandler inputhandler;
     private Animator anim;
 
-    public float run_speed = 1.0f;
-    public float jump_height = 1.0f;
+    public float run_speed { get; private set; } = 1.0f;
+    public float jump_height { get; private set; } = 1.0f;
     #endregion
 
     #region methods

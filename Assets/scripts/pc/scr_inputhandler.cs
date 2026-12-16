@@ -26,7 +26,6 @@ public class scr_inputhandler : MonoBehaviour
     private float posX_player = 0;
     private float posY_player = 0;
     private float posZ_player = 0;
-    public bool is_interact = false;
     private bool is_player_grounded = false;
     #endregion
 
@@ -93,12 +92,8 @@ public class scr_inputhandler : MonoBehaviour
     {
         if (interact_action.WasPressedThisFrame()) 
         {
-            is_interact = true;
             is_dropping_bomb?.Invoke();
-        }
-        if (interact_action.WasReleasedThisFrame())
-        {
-            is_interact = false;
+            Debug.Log("Inputhandler invoke");
         }
     }
 
@@ -131,7 +126,6 @@ public class scr_inputhandler : MonoBehaviour
         if (gamepaused == 2)
         {
             Time.timeScale = 1;
-            //Debug.Log(gamepaused);
             pause_menu_canvas.SetActive(false);
             gamepaused = 0;
         }
@@ -146,15 +140,9 @@ public class scr_inputhandler : MonoBehaviour
     {
         if (other.gameObject.CompareTag("ground"))
         {
-            Debug.Log(is_player_grounded);
             is_player_grounded = false;
             is_grounded();
         }
     }
-
-    //private void Update()
-    //{
-    //    Debug.Log(is_player_grounded);
-    //}
     #endregion
 }
