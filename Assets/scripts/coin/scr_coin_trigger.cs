@@ -3,19 +3,19 @@ using UnityEngine;
 
 public class scr_coin_trigger : MonoBehaviour
 {
-    #region Deklaration
+    #region Skript Inputs, Deklaration
     private AudioSource audio_source;
 
     public static event Action on_coin_collect;
 
-    public int coin_money_value = 1;
+    public int coin_money_value { get; private set; } = 1;
     #endregion
 
+    #region methods
     private void Awake()
     {
         audio_source = GetComponent<AudioSource>();
     }
-    #region method
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("Player"))
@@ -27,5 +27,5 @@ public class scr_coin_trigger : MonoBehaviour
             on_coin_collect?.Invoke();
         }
     }
-}
     #endregion
+}

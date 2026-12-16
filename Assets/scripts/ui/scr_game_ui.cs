@@ -14,7 +14,7 @@ public class scr_game_ui : MonoBehaviour
     [SerializeField] private TMP_Text notes_text_asset;
     [SerializeField] private GameObject notes_gameobj;
 
-    public int money_score = 0;
+    public int money_score { get; private set; } = 0;
     #endregion
 
     #region methods
