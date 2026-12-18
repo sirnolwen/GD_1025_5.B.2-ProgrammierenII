@@ -2833,7 +2833,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::scr_inputhandler
   rb: {fileID: 650112968982897768}
   pause_menu_canvas: {fileID: 7565878049781573983}
-  is_interact: 0
+  drop_bomb: 0
 --- !u!114 &3277823747903079279
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4525,7 +4525,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: -117.52348, y: 0, z: -107.5745, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -5666,7 +5666,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 4125439903460405827}
         m_TargetAssemblyTypeName: scr_inputhandler, Assembly-CSharp
-        m_MethodName: close_pause_menu
+        m_MethodName: open_pause_menu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
