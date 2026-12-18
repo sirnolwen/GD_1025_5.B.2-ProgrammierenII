@@ -35,7 +35,6 @@ public class scr_bomb_trigger : MonoBehaviour
         scr_inputhandler.is_dropping_bomb += drop_bomb;
         scr_game_ui.send_if_moneyscore_less_than_bomb_cost += color_bomb_cost_textasset_red;
         scr_game_ui.send_if_moneyscore_greater_than_bomb_cost += color_bomb_cost_textasset_green;
-        on_bomb_collect += collect_bomb;
     }
 
     private void OnDisable()
@@ -43,7 +42,6 @@ public class scr_bomb_trigger : MonoBehaviour
         scr_inputhandler.is_dropping_bomb -= drop_bomb;
         scr_game_ui.send_if_moneyscore_less_than_bomb_cost -= color_bomb_cost_textasset_red;
         scr_game_ui.send_if_moneyscore_greater_than_bomb_cost -= color_bomb_cost_textasset_green;
-        on_bomb_collect -= collect_bomb;
     }
 
     private void OnTriggerStay(Collider other)
