@@ -63,9 +63,11 @@ public class scr_game_ui : MonoBehaviour
 
     private void substract_money()
     { 
+        bomb_trigger.collect_bomb();
         money_score = money_score - bomb_trigger.bomb_cost_value;
         moneyscore_text_asset.text = money_score.ToString();
         bomb_amount_text_asset.text = bomb_trigger.inventory_bomb_amount.ToString();
+       
         Debug.Log(bomb_trigger.inventory_bomb_amount);
 
         if (money_score < bomb_trigger.bomb_cost_value)
