@@ -1,6 +1,7 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using System;
 
 public class scr_game_ui : MonoBehaviour
 {
@@ -14,6 +15,9 @@ public class scr_game_ui : MonoBehaviour
     [SerializeField] private TMP_Text notes_text_asset;
     [SerializeField] private GameObject notes_gameobj;
 
+    public static event Action send_if_moneyscore_greater_than_bomb_cost;
+
+    public static event Action send_if_moneyscore_less_than_bomb_cost;
     public int money_score { get; private set; } = 0;
     #endregion
 
@@ -28,6 +32,8 @@ public class scr_game_ui : MonoBehaviour
         scr_bomb_trigger.on_bomb_collect += substract_money;
         scr_bomb_trigger.on_bomb_collect_failed += update_note_not_enough_money;
         scr_bomb_trigger.on_bomb_drop += substract_bomb_amount;
+        scr_bomb_trigger.on_bomb_collect += update_note_bomb_collected;
+        scr_bomb_trigger.on_bomb_drop += update_note_damage_hunter;
     }
 
     private void OnDisable()
@@ -36,6 +42,8 @@ public class scr_game_ui : MonoBehaviour
         scr_bomb_trigger.on_bomb_collect -= substract_money;
         scr_bomb_trigger.on_bomb_collect_failed -= update_note_not_enough_money;
         scr_bomb_trigger.on_bomb_drop -= substract_bomb_amount;
+        scr_bomb_trigger.on_bomb_collect -= update_note_bomb_collected;
+        scr_bomb_trigger.on_bomb_drop -= update_note_damage_hunter;
     }
 
     private void add_money()
@@ -45,11 +53,11 @@ public class scr_game_ui : MonoBehaviour
         
         if (money_score >= bomb_trigger.bomb_cost_value)
         {
-            bomb_trigger.color_bomb_cost_textasset_green();
+            send_if_moneyscore_greater_than_bomb_cost?.Invoke();
         }
         else
         {
-            bomb_trigger.color_bomb_cost_textasset_red();
+            send_if_moneyscore_less_than_bomb_cost?.Invoke();
         }
     }
 
@@ -58,23 +66,41 @@ public class scr_game_ui : MonoBehaviour
         money_score = money_score - bomb_trigger.bomb_cost_value;
         moneyscore_text_asset.text = money_score.ToString();
         bomb_amount_text_asset.text = bomb_trigger.inventory_bomb_amount.ToString();
+        Debug.Log(bomb_trigger.inventory_bomb_amount);
+
         if (money_score < bomb_trigger.bomb_cost_value)
         {
-            bomb_trigger.color_bomb_cost_textasset_red();
+            send_if_moneyscore_less_than_bomb_cost?.Invoke();
         }
         else
         {
-            bomb_trigger.color_bomb_cost_textasset_green();
+            send_if_moneyscore_greater_than_bomb_cost?.Invoke();
         }
     }
 
     private void update_note_not_enough_money()
     {
-            notes_gameobj.SetActive(true);
-            notes_text_asset.text = "not enough money";
-            notes_text_asset.color = Color.red;
-            StartCoroutine(notes_fadeout());
+        notes_gameobj.SetActive(true);
+        notes_text_asset.text = "not enough money";
+        notes_text_asset.color = Color.red;
+        StartCoroutine(notes_fadeout());
     }    
+
+    private void update_note_bomb_collected()
+    {
+        notes_gameobj.SetActive(true);
+        notes_text_asset.text = "bomb collected";
+        notes_text_asset.color = Color.green;
+        StartCoroutine(notes_fadeout());
+    }
+
+    private void update_note_damage_hunter()
+    {
+        notes_gameobj.SetActive(true);
+        notes_text_asset.text = "bomb was dropped";
+        notes_text_asset.color = Color.green;
+        StartCoroutine(notes_fadeout());
+    }
 
     private void substract_bomb_amount()
     {

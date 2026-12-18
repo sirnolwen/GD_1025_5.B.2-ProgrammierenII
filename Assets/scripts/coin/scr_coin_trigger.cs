@@ -22,7 +22,6 @@ public class scr_coin_trigger : MonoBehaviour
         {
             Destroy(gameObject);
             audio_source.enabled = true;
-            audio_source.Play();
             
             on_coin_collect?.Invoke();
         }

@@ -1,12 +1,13 @@
 using System;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class scr_bomb_trigger : MonoBehaviour
 {
     #region Skript Inputs, SerializeField, Events, Deklaration
     private scr_game_ui game_ui;
-    private scr_inputhandler inputhandler;
+    private scr_obstacle_collectible_spawner spawner;
 
     [SerializeField] private TMP_Text bomb_cost_value_textasset;
     [SerializeField] private GameObject bomb_to_drop;
@@ -18,7 +19,7 @@ public class scr_bomb_trigger : MonoBehaviour
     public int inventory_bomb_amount { get; private set; } = 0;
     public int dropped_bomb_amount { get; private set; } = 0;
     public int bomb_cost_value = 60;
-    #endregion
+    #endregion 
 
     #region methods
     private void Awake()
@@ -26,27 +27,22 @@ public class scr_bomb_trigger : MonoBehaviour
         bomb_cost_value_textasset.text = "Cost: " + bomb_cost_value.ToString() + "C$";
         color_bomb_cost_textasset_red();
         game_ui = FindAnyObjectByType<scr_game_ui>();
-        inputhandler = FindAnyObjectByType<scr_inputhandler>();
-
-        if (game_ui.money_score >= bomb_cost_value)
-        {
-            color_bomb_cost_textasset_green();
-        }
-        else
-        {
-            color_bomb_cost_textasset_red();
-        }
+        spawner = FindAnyObjectByType<scr_obstacle_collectible_spawner>();
     }
 
     private void OnEnable()
     {
         scr_inputhandler.is_dropping_bomb += drop_bomb;
+        scr_game_ui.send_if_moneyscore_less_than_bomb_cost += color_bomb_cost_textasset_red;
+        scr_game_ui.send_if_moneyscore_greater_than_bomb_cost += color_bomb_cost_textasset_green;
         on_bomb_collect += collect_bomb;
     }
 
     private void OnDisable()
     {
         scr_inputhandler.is_dropping_bomb -= drop_bomb;
+        scr_game_ui.send_if_moneyscore_less_than_bomb_cost -= color_bomb_cost_textasset_red;
+        scr_game_ui.send_if_moneyscore_greater_than_bomb_cost -= color_bomb_cost_textasset_green;
         on_bomb_collect -= collect_bomb;
     }
 
@@ -90,16 +86,13 @@ public class scr_bomb_trigger : MonoBehaviour
         {
             inventory_bomb_amount--;
             dropped_bomb_amount++;
-            //Instantiate(bomb_to_drop);
-            //bomb_to_drop.transform.position = new Vector3(-0.04731f, 0.901f, 0.5783f);
             on_bomb_drop?.Invoke();
-            Debug.Log(dropped_bomb_amount);
-            //playsound
         }
     }
     public void collect_bomb()
     {
         inventory_bomb_amount++;
+        Debug.Log("bomb_collect");
     }
 }
     #endregion

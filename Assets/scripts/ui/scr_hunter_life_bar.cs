@@ -4,12 +4,13 @@ using UnityEngine.UI;
 public class scr_hunter_life_bar : MonoBehaviour
 {
     private Slider hunter_life_bar;
-
+    private scr_inputhandler inputhandler;
     private float hunter_life = 1;
 
     private void Awake()
     {
         hunter_life_bar = GetComponent<Slider>();
+        inputhandler = FindAnyObjectByType<scr_inputhandler>();
         hunter_life_bar.value = 1;
     }
 
@@ -25,9 +26,11 @@ public class scr_hunter_life_bar : MonoBehaviour
 
     private void hunter_take_damage()
     {
-        hunter_life = hunter_life - 0.33f;
-        //hunter_life_bar.value = hunter_life;
-        Debug.Log(hunter_life);
-        Debug.Log("hhh");
+        if(inputhandler.drop_bomb == true)
+        {
+            inputhandler.drop_bomb = false;
+            hunter_life = hunter_life - 0.33f;
+            hunter_life_bar.value = hunter_life;
+        }    
     }
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
 
+
 public class scr_obstacle_collectible_spawner : MonoBehaviour
 {
     #region SerializeField, Deklaration

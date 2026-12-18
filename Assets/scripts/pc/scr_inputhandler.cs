@@ -27,6 +27,7 @@ public class scr_inputhandler : MonoBehaviour
     private float posY_player = 0;
     private float posZ_player = 0;
     private bool is_player_grounded = false;
+    public bool drop_bomb = false;
     #endregion
 
     #region methods
@@ -92,8 +93,8 @@ public class scr_inputhandler : MonoBehaviour
     {
         if (interact_action.WasPressedThisFrame()) 
         {
+            drop_bomb = true;
             is_dropping_bomb?.Invoke();
-            Debug.Log("Inputhandler invoke");
         }
     }
 
