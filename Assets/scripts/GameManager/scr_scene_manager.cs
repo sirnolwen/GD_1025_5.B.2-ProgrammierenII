@@ -6,17 +6,16 @@ using UnityEngine.SceneManagement;
 
 public class scr_scene_manager : MonoBehaviour
 {
+    #region SerializeField
     [SerializeField] private GameObject titlescreen;
-
     [SerializeField] private GameObject game_ui;
-
     [SerializeField] private GameObject pause_menu;
-
     [SerializeField] private GameObject gameover_screen;
-
     [SerializeField] private GameObject hunter_live_bar;
-
     [SerializeField] private GameObject win_screen;
+    #endregion
+
+    #region methods
     private void Awake()
     {
         titlescreen.SetActive(true);
@@ -38,15 +37,10 @@ public class scr_scene_manager : MonoBehaviour
         Application.Quit();
     }
 
-    public void backto_title_screen()
-    {
-        SceneManager.LoadScene(0);
-        Time.timeScale = 0;
-    }
-
     public void restart()
     {
         SceneManager.LoadScene(0);
         start_game();
     }
+    #endregion
 }

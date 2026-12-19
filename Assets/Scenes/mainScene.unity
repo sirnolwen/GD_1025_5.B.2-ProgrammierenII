@@ -543,7 +543,7 @@ MonoBehaviour:
   asset: {fileID: 6015400037239270956, guid: a53746e1fcb8d4845bdf44ba7687f64f, type: 3}
   spawn_posZ: 130
   spawn_posY: 0.1
-  spawn_chances: 02000000030000000200000001000000
+  spawn_chances: 02000000030000000100000001000000
 --- !u!1 &184484698
 GameObject:
   m_ObjectHideFlags: 0
@@ -4477,7 +4477,7 @@ MonoBehaviour:
   asset: {fileID: 8496019649142876039, guid: 3f471ecd7e504a947b8d23e2b448d7eb, type: 3}
   spawn_posZ: 120
   spawn_posY: 1
-  spawn_chances: 07000000060000000300000005000000
+  spawn_chances: 07000000060000000300000006000000
 --- !u!1 &1734410753
 GameObject:
   m_ObjectHideFlags: 0
@@ -5785,7 +5785,7 @@ MonoBehaviour:
   asset: {fileID: 5977859598663270040, guid: 108c3c7da5ce40b4da0dec8da579ece0, type: 3}
   spawn_posZ: 100.6
   spawn_posY: 1
-  spawn_chances: 02000000020000000100000003000000
+  spawn_chances: 02000000020000000100000002000000
 --- !u!1 &2121175524
 GameObject:
   m_ObjectHideFlags: 0
