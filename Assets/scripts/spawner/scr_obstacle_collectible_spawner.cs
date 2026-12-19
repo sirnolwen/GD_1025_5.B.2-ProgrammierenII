@@ -10,12 +10,12 @@ public class scr_obstacle_collectible_spawner : MonoBehaviour
     [SerializeField] private GameObject asset;
     [SerializeField] private float spawn_posZ = 285.26f;
     [SerializeField] private float spawn_posY = 3.41f;
-    [SerializeField] int[] spawn_chances = new int[4];
+    [SerializeField] int[] spawn_repeat = new int[4];
 
     private float spawn_delay = 0f;
     private float[] spawn_posX = new float[3];
     private float current_spawn_posX;
-    private float current_spawn_chances = 1;
+    private float current_spawn_repeat = 1;
     #endregion
 
     #region methods
@@ -34,8 +34,8 @@ public class scr_obstacle_collectible_spawner : MonoBehaviour
         current_spawn_posX = spawn_posX[randomIndex_pos];
         
         int randomIndex_repeat = Random.Range(0, 4);
-        current_spawn_chances = spawn_chances[randomIndex_repeat];
-        spawn_delay = current_spawn_chances;
+        current_spawn_repeat = spawn_repeat[randomIndex_repeat];
+        spawn_delay = current_spawn_repeat;
 
         Instantiate(asset, new Vector3(current_spawn_posX, spawn_posY, spawn_posZ), asset.transform.rotation);
         
@@ -44,7 +44,7 @@ public class scr_obstacle_collectible_spawner : MonoBehaviour
     }
     private void invoke_repeating()
     {
-        InvokeRepeating("obstacle_spawn", spawn_delay, current_spawn_chances);
+        InvokeRepeating("obstacle_spawn", spawn_delay, current_spawn_repeat);
     }
     #endregion
 }
