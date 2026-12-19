@@ -5,7 +5,7 @@ using System;
 
 public class scr_game_ui : MonoBehaviour
 {
-    #region SerializeField und Deklaration
+    #region Skript Inputs, SerializeField, Events, Deklaration
     private scr_bomb_trigger bomb_trigger;
     private scr_coin_trigger coin_trigger;
     private scr_win_loss_condition win_loss_cond;
@@ -16,13 +16,12 @@ public class scr_game_ui : MonoBehaviour
     [SerializeField] private GameObject notes_gameobj;
 
     public static event Action send_if_moneyscore_greater_than_bomb_cost;
-
     public static event Action send_if_moneyscore_less_than_bomb_cost;
+
     public int money_score { get; private set; } = 0;
     #endregion
 
     #region methods
-
     private void OnEnable()
     {
         coin_trigger = FindAnyObjectByType<scr_coin_trigger>();
@@ -67,8 +66,6 @@ public class scr_game_ui : MonoBehaviour
         money_score = money_score - bomb_trigger.bomb_cost_value;
         moneyscore_text_asset.text = money_score.ToString();
         bomb_amount_text_asset.text = bomb_trigger.inventory_bomb_amount.ToString();
-       
-        Debug.Log(bomb_trigger.inventory_bomb_amount);
 
         if (money_score < bomb_trigger.bomb_cost_value)
         {

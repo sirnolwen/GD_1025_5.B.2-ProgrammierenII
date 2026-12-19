@@ -7,7 +7,6 @@ public class scr_bomb_trigger : MonoBehaviour
 {
     #region Skript Inputs, SerializeField, Events, Deklaration
     private scr_game_ui game_ui;
-    private scr_obstacle_collectible_spawner spawner;
 
     [SerializeField] private TMP_Text bomb_cost_value_textasset;
     [SerializeField] private GameObject bomb_to_drop;
@@ -27,7 +26,6 @@ public class scr_bomb_trigger : MonoBehaviour
         bomb_cost_value_textasset.text = "Cost: " + bomb_cost_value.ToString() + "C$";
         color_bomb_cost_textasset_red();
         game_ui = FindAnyObjectByType<scr_game_ui>();
-        spawner = FindAnyObjectByType<scr_obstacle_collectible_spawner>();
     }
 
     private void OnEnable()
@@ -90,7 +88,6 @@ public class scr_bomb_trigger : MonoBehaviour
     public void collect_bomb()
     {
         inventory_bomb_amount++;
-        Debug.Log("bomb_collect");
     }
 }
     #endregion

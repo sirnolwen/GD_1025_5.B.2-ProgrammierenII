@@ -4,9 +4,9 @@ public class scr_title_screen : MonoBehaviour
 {
     #region SerializeField
     [SerializeField] private GameObject titlescreen;
-
     [SerializeField] private GameObject controlscreen;
     #endregion
+
     #region Methods
     public void show_control()
     {

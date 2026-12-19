@@ -3,10 +3,14 @@ using UnityEngine.UI;
 
 public class scr_hunter_life_bar : MonoBehaviour
 {
+    #region Skript Input, Deklaration
     private Slider hunter_life_bar;
     private scr_inputhandler inputhandler;
-    private float hunter_life = 1;
 
+    private float hunter_life = 1;
+    #endregion
+
+    #region methods
     private void Awake()
     {
         hunter_life_bar = GetComponent<Slider>();
@@ -33,4 +37,5 @@ public class scr_hunter_life_bar : MonoBehaviour
             hunter_life_bar.value = hunter_life;
         }    
     }
+    #endregion
 }

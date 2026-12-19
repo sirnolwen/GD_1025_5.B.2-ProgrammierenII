@@ -3,8 +3,7 @@ using UnityEngine;
 
 public class scr_coin_trigger : MonoBehaviour
 {
-    #region Skript Inputs, Deklaration
-    private AudioSource audio_source;
+    #region Events, Deklaration
 
     public static event Action on_coin_collect;
 
@@ -12,17 +11,11 @@ public class scr_coin_trigger : MonoBehaviour
     #endregion
 
     #region methods
-    private void Awake()
-    {
-        audio_source = GetComponent<AudioSource>();
-    }
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("Player"))
         {
             Destroy(gameObject);
-            audio_source.enabled = true;
-            
             on_coin_collect?.Invoke();
         }
     }

@@ -12,7 +12,7 @@ public class scr_inputhandler : MonoBehaviour
     InputAction interact_action;
     InputAction jump_action;
     InputAction pause_menu;
-    private scr_player_controller player_controller;
+
     public Rigidbody rb;
     private Animator anim;
 
@@ -39,16 +39,13 @@ public class scr_inputhandler : MonoBehaviour
         jump_action = InputSystem.actions.FindAction("jump");
         pause_menu = InputSystem.actions.FindAction("pause_menu");
         anim = GetComponent<Animator>();
-        player_controller = FindAnyObjectByType<scr_player_controller>();
 
         posY_player = transform.position.y;
         posZ_player = transform.position.z;
 
         rb = GetComponent<Rigidbody>();
     }
-    #endregion
 
-    #region methods
     public void dodge_left()
     {
         if (dodge_l_action.WasPressedThisFrame())
